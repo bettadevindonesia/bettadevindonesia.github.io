@@ -1,6 +1,6 @@
 ---
 title: "Fondasi Software yang Bertahan Lama: Mulai dari Masalah, Bukan Framework"
-description: "Framework berganti setiap beberapa tahun; masalah bisnis dan invariant datanya bertahan lebih lama. Artikel ini membahas cara memulai sistem dari masalah — dan mengapa urutan itu menyelamatkan banyak proyek."
+description: "Framework berganti setiap beberapa tahun; masalah bisnis dan invariant datanya bertahan lebih lama. Artikel ini membahas cara memulai sistem dari masalah - dan mengapa urutan itu menyelamatkan banyak proyek."
 category: Engineering
 tags: [Software Engineering, Architecture, Discovery]
 author: Betta Dev Indonesia
@@ -23,7 +23,7 @@ Jawaban atas pertanyaan-pertanyaan ini menentukan arsitektur lebih besar daripad
 
 ## Invariant: aturan yang selalu benar
 
-Di balik setiap masalah biasanya tersembunyi *invariant* — pernyataan yang harus selalu benar, apa pun yang terjadi pada sistem:
+Di balik setiap masalah biasanya tersembunyi *invariant* - pernyataan yang harus selalu benar, apa pun yang terjadi pada sistem:
 
 - Setiap pesanan memiliki tepat satu pelanggan.
 - Nomor antrean tidak pernah dipakai dua kali.
@@ -37,13 +37,13 @@ Kesalahan kedua yang umum adalah membangun "versi lengkap" selama berbulan-bulan
 
 1. Mulai dari alur paling bernilai, dalam bentuk paling sederhana yang benar-benar dapat dipakai.
 2. Serahkan ke pengguna nyata secepat mungkin yang masih bertanggung jawab.
-3. Ukur dan amati, lalu perluas berdasarkan bukti — bukan berdasarkan roadmap imajiner.
+3. Ukur dan amati, lalu perluas berdasarkan bukti - bukan berdasarkan roadmap imajiner.
 
 Increment kecil bukan berarti kualitas kecil. Sebaliknya, increment kecil yang teruji memberi ruang untuk belajar sambil tetap dapat dibatalkan dengan murah.
 
 ## Dokumentasikan keputusan, bukan hanya kode
 
-Kode menjelaskan *apa* yang dilakukan sistem. Dokumentasi keputusan menjelaskan *mengapa* ia dilakukan seperti itu — dan alternatif apa yang ditolak, beserta alasannya. Enam bulan kemudian, tim Anda akan berterima kasih atas satu halaman berisi alasan tersebut.
+Kode menjelaskan *apa* yang dilakukan sistem. Dokumentasi keputusan menjelaskan *mengapa* ia dilakukan seperti itu - dan alternatif apa yang ditolak, beserta alasannya. Enam bulan kemudian, tim Anda akan berterima kasih atas satu halaman berisi alasan tersebut.
 
 Format sederhananya cukup:
 
@@ -65,4 +65,4 @@ Gunakan database relasional dengan migrasi yang berversi.
 
 ## Penutup
 
-Mulai dari masalah, invariant, dan increment kecil. Framework adalah keputusan taktis yang dapat diubah; pemahaman masalah adalah aset yang bertahan selama sistem itu hidup. Itulah fondasi yang kami kejar di setiap proyek — dan fondasi yang sama yang kami ajarkan kepada para pembelajar.
+Mulai dari masalah, invariant, dan increment kecil. Framework adalah keputusan taktis yang dapat diubah; pemahaman masalah adalah aset yang bertahan selama sistem itu hidup. Itulah fondasi yang kami kejar di setiap proyek - dan fondasi yang sama yang kami ajarkan kepada para pembelajar.

@@ -1,8 +1,8 @@
 ---
 title: "Web Development"
-description: "Membangun aplikasi web end-to-end: HTML, CSS, JavaScript, backend, database, dan deployment — diakhiri proyek web utuh yang dapat diakses publik."
+description: "Membangun aplikasi web end-to-end: HTML, CSS, JavaScript, backend, database, dan deployment - diakhiri proyek web utuh yang dapat diakses publik."
 category: Web Development
-level: Pemula–Menengah
+level: Pemula-Menengah
 status: partnership
 audience:
   - "Institusi pendidikan yang ingin melengkapi kurikulum dengan praktik industri"
@@ -16,11 +16,11 @@ learning_outcomes:
 
 ## Pendekatan pembelajaran
 
-Web development diajarkan sebagai satu sistem, bukan sebagai mata pelajaran terpisah. Peserta melihat bagaimana HTML menjadi struktur, CSS menjadi pengalaman, JavaScript menjadi perilaku, dan backend menjadi sumber data — lalu menghubungkannya menjadi aplikasi yang benar-benar berjalan untuk pengguna sungguhan.
+Web development diajarkan sebagai satu sistem, bukan sebagai mata pelajaran terpisah. Peserta melihat bagaimana HTML menjadi struktur, CSS menjadi pengalaman, JavaScript menjadi perilaku, dan backend menjadi sumber data - lalu menghubungkannya menjadi aplikasi yang benar-benar berjalan untuk pengguna sungguhan.
 
 ## Proyek akhir
 
-Setiap peserta (atau tim kecil) menyelesaikan satu aplikasi web utuh: memiliki pengguna, data persisten, dan alamat publik. Proyek dinilai dari kemampuannya menyelesaikan masalah yang dinyatakan dengan jelas — bukan dari banyaknya library yang dipakai.
+Setiap peserta (atau tim kecil) menyelesaikan satu aplikasi web utuh: memiliki pengguna, data persisten, dan alamat publik. Proyek dinilai dari kemampuannya menyelesaikan masalah yang dinyatakan dengan jelas - bukan dari banyaknya library yang dipakai.
 
 ## Kemitraan institusi
 

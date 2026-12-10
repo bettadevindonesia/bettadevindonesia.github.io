@@ -2,7 +2,7 @@
   "name": "bettadevindonesia",
   "version": "1.0.0",
   "private": true,
-  "description": "Betta Dev Indonesia — software engineering partner, IT education partner, and technology knowledge ecosystem.",
+  "description": "Betta Dev Indonesia - software engineering partner, IT education partner, and technology knowledge ecosystem.",
   "scripts": {
     "build:css": "postcss _assets/css/main.css -o assets/css/main.css",
     "build:css:prod": "NODE_ENV=production postcss _assets/css/main.css -o assets/css/main.css",

@@ -1,6 +1,6 @@
 ---
 title: "Git untuk Tim Kecil: Branching, Review, dan Riwayat yang Bisa Dipercaya"
-description: "Tim kecil tidak butuh proses Git yang rumit — ia butuh riwayat yang dapat dipercaya. Panduan praktis branching sederhana, review yang cepat, dan pesan komit yang berguna."
+description: "Tim kecil tidak butuh proses Git yang rumit - ia butuh riwayat yang dapat dipercaya. Panduan praktis branching sederhana, review yang cepat, dan pesan komit yang berguna."
 category: Developer Tools
 tags: [Git, Collaboration, Workflow]
 author: Betta Dev Indonesia
@@ -14,10 +14,10 @@ Git bukan sekadar tombol "simpan" versi kedua. Dipakai dengan benar, riwayat kom
 
 Lupakan strategi branching rumit dengan belasan jenis branch. Model minimal yang bekerja untuk sebagian besar tim kecil:
 
-- **`main` selalu dapat dirilis** — tidak ada pekerjaan langsung di sini.
-- **Satu branch pendek per tugas** — misalnya `fitur/pencarian-orders`, hidup selama satu sampai tiga hari.
-- **Pull request kecil** — satu perubahan yang dapat dibahas dalam sekali duduk.
-- **Merge yang bersih** — riwayat dapat dibaca sebagai cerita: fitur masuk, diperbaiki, dirilis.
+- **`main` selalu dapat dirilis** - tidak ada pekerjaan langsung di sini.
+- **Satu branch pendek per tugas** - misalnya `fitur/pencarian-orders`, hidup selama satu sampai tiga hari.
+- **Pull request kecil** - satu perubahan yang dapat dibahas dalam sekali duduk.
+- **Merge yang bersih** - riwayat dapat dibaca sebagai cerita: fitur masuk, diperbaiki, dirilis.
 
 Branch yang hidup berminggu-minggu adalah utang: semakin lama ia divergence dari `main`, semakin mahal penggabungannya.
 
@@ -47,7 +47,7 @@ Review yang sehat di tim kecil bersifat kolaboratif, bukan pemeriksaan keamanan:
 - Periksa **tes**: apakah perilaku baru tercakup pengujian?
 - Komentar bersifat pertanyaan, bukan vonis: *"Bila data kosong, apa yang tampil?"* lebih membuka diskusi daripada *"Ini salah."*
 
-Targetkan PR yang selesai direview dalam hitungan jam, bukan hari — PR kecil adalah prasyaratnya.
+Targetkan PR yang selesai direview dalam hitungan jam, bukan hari - PR kecil adalah prasyaratnya.
 
 ## Kebiasaan yang menyelamatkan riwayat
 
@@ -55,7 +55,7 @@ Targetkan PR yang selesai direview dalam hitungan jam, bukan hari — PR kecil a
 # Tarik perubahan terbaru sebelum mulai tugas baru
 git pull --rebase origin main
 
-# Lihat riwayat yang akan Anda push — pastikan bersih dan bermakna
+# Lihat riwayat yang akan Anda push - pastikan bersih dan bermakna
 git log --oneline -10
 
 # Branch pendek, satu tugas, lalu hapus setelah merge

@@ -13,4 +13,4 @@ steps:
   - name: Delivery
     description: "Serah terima dengan dokumentasi, panduan operasional, dan rencana deployment yang dapat diulang."
   - name: Maintenance & Improvement
-    description: "Rawat dan tingkatkan berdasarkan penggunaan nyata — bukan tebakan."
+    description: "Rawat dan tingkatkan berdasarkan penggunaan nyata - bukan tebakan."

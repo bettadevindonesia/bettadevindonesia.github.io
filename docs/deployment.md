@@ -1,4 +1,4 @@
-# Deployment — GitHub Pages
+# Deployment - GitHub Pages
 
 ## Cara kerja
 
@@ -19,27 +19,27 @@ Build sengaja dilakukan di Actions (bukan mengandalkan build bawaan GitHub Pages
 2. Pastikan branch default adalah `main` (workflow berjalan dari `main`).
 3. (Bila memakai domain kustom) tambahkan CNAME di DNS dan di **Settings → Pages → Custom domain**. Lalu isi `url:` di `_config.yml` ke origin domain tersebut.
 
-Tidak ada secret yang dibutuhkan workflow ini. Endpoint form eksternal (bila dipakai) bukan secret — ia memang publik — dan diatur di `_data/site.yml`.
+Tidak ada secret yang dibutuhkan workflow ini. Endpoint form eksternal (bila dipakai) bukan secret - ia memang publik - dan diatur di `_data/site.yml`.
 
 ## Baseurl: user site vs project site vs domain kustom
 
 Workflow menentukan `baseurl` otomatis dengan prioritas:
 
 1. Variabel repository **`JEKYLL_BASEURL`** bila disetel (Settings → Secrets and variables → Actions → Variables). Nilai kosong eksplisit tidak dapat dibedakan dari tidak disetel di shell, jadi bila perlu memaksa kosong di project site, setel `url:` pada `_config.yml` (langkah 2 di bawah).
-2. Kosong (`""`) bila nama repo berakhiran `.github.io` — site milik pengguna/organisasi disajikan dari root domain.
+2. Kosong (`""`) bila nama repo berakhiran `.github.io` - site milik pengguna/organisasi disajikan dari root domain.
 3. Kosong (`""`) bila `url:` di `_config.yml` terisi (domain kustom disajikan dari root).
-4. `/<nama-repo>` selain itu — project site disajikan dari subpath repo.
+4. `/<nama-repo>` selain itu - project site disajikan dari subpath repo.
 
-Semua template memakai `relative_url`/`absolute_url`, jadi beralih mode cukup dari konfigurasi — tidak ada path yang perlu diubah di template.
+Semua template memakai `relative_url`/`absolute_url`, jadi beralih mode cukup dari konfigurasi - tidak ada path yang perlu diubah di template.
 
 ## Checklist aktivasi kontak (sekali, sebelum mengumumkan situs)
 
 Di `_data/site.yml`, pilih **satu** jalur utama:
 
-- **Opsi A — layanan form eksternal (disarankan):** buat form di layanan seperti Formspree, lalu isi `form_action` dengan URL endpoint-nya. Formulir akan POST native; mode `mailto` tidak dipakai.
-- **Opsi B — email langsung:** isi `contact_email` dengan alamat resmi. Formulir akan menyusun `mailto:` dari browser pengunjung.
+- **Opsi A - layanan form eksternal (disarankan):** buat form di layanan seperti Formspree, lalu isi `form_action` dengan URL endpoint-nya. Formulir akan POST native; mode `mailto` tidak dipakai.
+- **Opsi B - email langsung:** isi `contact_email` dengan alamat resmi. Formulir akan menyusun `mailto:` dari browser pengunjung.
 
-Selama keduanya kosong, formulir menampilkan pemberitahuan bahwa kanal resmi belum aktif — perilaku yang disengaja agar tidak ada pesan yang hilang tanpa jejak, sekaligus menjadi pengingat visual bahwa langkah ini belum dilakukan.
+Selama keduanya kosong, formulir menampilkan pemberitahuan bahwa kanal resmi belum aktif - perilaku yang disengaja agar tidak ada pesan yang hilang tanpa jejak, sekaligus menjadi pengingat visual bahwa langkah ini belum dilakukan.
 
 Sertakan juga, bila sudah resmi: `url:` di `_config.yml` dan entri `socials` di `_data/site.yml` (hanya URL profil asli).
 
@@ -60,4 +60,4 @@ Tab **Actions → Deploy Jekyll site to Pages → Run workflow**. Berguna setela
 
 ## Rollback
 
-Deploy adalah fungsi dari commit. Untuk kembali ke versi sebelumnya: redeploy commit lama melalui **Actions → Re-run jobs** pada run milik commit tersebut, atau `git revert` commit bermasalah dan push. Tidak ada state server yang perlu dipulihkan — situs sepenuhnya statis dari repository.
+Deploy adalah fungsi dari commit. Untuk kembali ke versi sebelumnya: redeploy commit lama melalui **Actions → Re-run jobs** pada run milik commit tersebut, atau `git revert` commit bermasalah dan push. Tidak ada state server yang perlu dipulihkan - situs sepenuhnya statis dari repository.

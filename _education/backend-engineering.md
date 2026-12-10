@@ -17,7 +17,7 @@ learning_outcomes:
 
 ## Pendekatan pembelajaran
 
-Backend adalah tempat janji sistem ditepati: data benar, akses aman, kegagalan tertangani. Program ini melatih peserta merancang API sebagai kontrak — sesuatu yang dapat diuji, didokumentasikan, dan diandalkan oleh klien yang tidak pernah mereka temui.
+Backend adalah tempat janji sistem ditepati: data benar, akses aman, kegagalan tertangani. Program ini melatih peserta merancang API sebagai kontrak - sesuatu yang dapat diuji, didokumentasikan, dan diandalkan oleh klien yang tidak pernah mereka temui.
 
 ## Proyek yang dibangun peserta
 

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* ============================================================
-   Betta Dev Indonesia — Design tokens (MASTER-PROMPT §4)
+   Betta Dev Indonesia - Design tokens (MASTER-PROMPT §4)
    Source file: _assets/css/main.css
    Built output: assets/css/main.css (npm run build:css)
    ============================================================ */
@@ -74,6 +74,13 @@
     @apply font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-brand-deep;
   }
 
+  /* Shape consistency lock (see docs/design-system.md):
+     - interactive buttons/links: pill (9999)
+     - cards/containers: 16px (rounded-lg2 = 16px)
+     - form inputs/selects/textarea: 10px (rounded-md2 = 10px)
+     - badges/chips: 9999
+     Do not introduce new radii without updating this note. */
+
   /* Buttons */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full font-display text-sm font-bold leading-none;
@@ -88,7 +95,7 @@
   .btn-ghost:active {
     transform: scale(0.98);
   }
-  /* Quiet text link for secondary actions — reduces filled+ghost repetition. */
+  /* Quiet text link for secondary actions - reduces filled+ghost repetition. */
   .text-link {
     @apply inline-flex items-center gap-2 font-display text-sm font-bold text-brand-deep transition-colors duration-150 hover:text-midnight;
     min-height: 44px;
@@ -128,7 +135,7 @@
     @apply badge border border-line bg-white text-muted;
   }
 
-  /* Cards — flat at rest (border only); elevation + cursor spotlight on hover.
+  /* Cards - flat at rest (border only); elevation + cursor spotlight on hover.
      --mx/--my are set from JS (assets/js/main.js) and degrade to a soft
      centered glow without JS or on coarse pointers. */
   .card {
@@ -274,7 +281,7 @@ div.highlight {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle grain for dark brand surfaces (hero card, CTA band) — texture
+/* Subtle grain for dark brand surfaces (hero card, CTA band) - texture
    without imagery or extra requests; encoded inline SVG turbulence. */
 .noise-bg {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");

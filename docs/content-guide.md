@@ -1,6 +1,6 @@
-# Panduan Konten — Betta Dev Indonesia
+# Panduan Konten - Betta Dev Indonesia
 
-Semua perubahan konten bersifat *code change* di Git. Prinsip di atas segalanya: **jujur dan terverifikasi.** Jika sebuah fakta belum dapat dibuktikan, jangan diterbitkan — tulis bahwa itu sedang disiapkan, atau jangan tulis sama sekali.
+Semua perubahan konten bersifat *code change* di Git. Prinsip di atas segalanya: **jujur dan terverifikasi.** Jika sebuah fakta belum dapat dibuktikan, jangan diterbitkan - tulis bahwa itu sedang disiapkan, atau jangan tulis sama sekali.
 
 ## Aturan identitas (tidak dapat ditawar)
 
@@ -24,7 +24,7 @@ author: Betta Dev Indonesia
 ```
 
 3. Paragraf pembuka yang menjawab rasa penasaran, lalu `<!--more-->`.
-4. Gunakan `##` untuk heading utama — heading-heading ini otomatis menjadi Daftar Isi di halaman artikel. Jangan melompat level (mis. `##` langsung ke `####`).
+4. Gunakan `##` untuk heading utama - heading-heading ini otomatis menjadi Daftar Isi di halaman artikel. Jangan melompat level (mis. `##` langsung ke `####`).
 5. Blok kode biasa (```) otomatis berbentuk; kelas `highlight` dari Rouge sudah ditangani CSS.
 6. **Build & periksa:** `npm run build:css:prod && bundle exec jekyll build`, lalu `python3 scripts/check_links.py _site`.
 
@@ -32,7 +32,7 @@ Kategori yang tersedia: Engineering, Programming, Open Source, Developer Tools, 
 
 ## Menambah proyek
 
-Berkas di `_projects/<slug>.md`. Gunakan `status: demonstration` untuk semua entri ilustratif — banner transparansi akan tampil otomatis. Skema lengkap ada di [architecture.md](architecture.md#projects--projectsname).
+Berkas di `_projects/<slug>.md`. Gunakan `status: demonstration` untuk semua entri ilustratif - banner transparansi akan tampil otomatis. Skema lengkap ada di [architecture.md](architecture.md#projects--projectsname).
 
 Aturan kejujuran untuk proyek:
 

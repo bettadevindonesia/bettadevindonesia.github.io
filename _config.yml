@@ -1,11 +1,11 @@
-# Betta Dev Indonesia — Jekyll configuration
+# Betta Dev Indonesia - Jekyll configuration
 # Centralized site settings. Content and credentials live in _data/, never here.
 
 title: Betta Dev Indonesia
 tagline: Build Systems. Share Knowledge. Grow Together.
 description: "Betta Dev Indonesia adalah mitra software engineering dan pendidikan IT: membangun perangkat lunak berdasarkan kebutuhan nyata, serta membuka ruang belajar melalui proyek dan kolaborasi."
 
-# IMPORTANT — set `url` to the production origin before launch (no trailing slash),
+# IMPORTANT - set `url` to the production origin before launch (no trailing slash),
 # e.g. url: "https://bettadevindonesia.id" or the GitHub Pages origin.
 # Leave empty only for local development; canonical/OG URLs then stay relative.
 url: ""

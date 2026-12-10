@@ -1,9 +1,9 @@
 {%- assign site_data = site.data.site -%}
 {%- assign seo_title = page.seo_title | default: page.title -%}
 {%- if page.url == "/" -%}
-  {%- assign full_title = site.title | append: " — " | append: site_data.tagline -%}
+  {%- assign full_title = site.title | append: " - " | append: site_data.tagline -%}
 {%- elsif seo_title -%}
-  {%- assign full_title = seo_title | append: " — " | append: site.title -%}
+  {%- assign full_title = seo_title | append: " - " | append: site.title -%}
 {%- else -%}
   {%- assign full_title = site.title -%}
 {%- endif -%}

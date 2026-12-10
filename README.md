@@ -2,7 +2,7 @@
 
 **Build Systems. Share Knowledge. Grow Together.**
 
-Website resmi Betta Dev Indonesia — mitra software engineering dan pendidikan IT — dibangun dengan **Jekyll + TailwindCSS** dan dideploy ke **GitHub Pages** melalui GitHub Actions.
+Website resmi Betta Dev Indonesia - mitra software engineering dan pendidikan IT - dibangun dengan **Jekyll + TailwindCSS** dan dideploy ke **GitHub Pages** melalui GitHub Actions.
 
 Situs ini adalah aset digital jangka panjang Betta Dev Indonesia: halaman engineering untuk konversi proyek, halaman education untuk kemitraan pembelajaran, portfolio studi kasus, dan platform editorial **Insights**.
 
@@ -41,7 +41,7 @@ Ringkasan perintah di `package.json`:
 |---|---|
 | `npm run build:css` | Build CSS (tanpa minify, untuk dev) |
 | `npm run build:css:prod` | Build CSS production (minified) |
-| `npm run watch:css` | Watch CSS saat pengembangan — jalankan di terminal terpisah |
+| `npm run watch:css` | Watch CSS saat pengembangan - jalankan di terminal terpisah |
 | `npm run build` | CSS production + Jekyll build sekaligus |
 | `npm run serve` | CSS dev + `jekyll serve --livereload` |
 | `python3 scripts/check_links.py _site` | Validasi tautan internal di `_site` |
@@ -76,7 +76,7 @@ Alur dev yang nyaman: jalankan `npm run watch:css` di satu terminal, dan `bundle
 │   └── images/og-image.png    # Gambar Open Graph 1200×630
 ├── pages/                     # Halaman: engineering, education, projects, insights, about, contact
 ├── index.html                 # Beranda
-├── 404.html · feed.xml · sitemap.xml · robots.txt
+├── 404.html, feed.xml, sitemap.xml, robots.txt
 ├── docs/                      # Arsitektur, panduan konten, deployment
 ├── scripts/check_links.py     # Validasi link internal
 └── .github/workflows/pages.yml
@@ -86,12 +86,12 @@ Detail keputusan teknis: [docs/architecture.md](docs/architecture.md).
 Cara menambah/mengubah konten: [docs/content-guide.md](docs/content-guide.md).
 Deployment GitHub Pages: [docs/deployment.md](docs/deployment.md).
 
-## Sebelum launch — checklist wajib
+## Sebelum launch - checklist wajib
 
 1. **Set `url`** di `_config.yml` ke origin produksi (mis. `https://bettadevindonesia.id`). Tanpa ini, URL kanonik tetap relatif.
-2. **Aktifkan kontak** di `_data/site.yml`: isi `contact_email` **atau** `form_action` (endpoint form eksternal seperti Formspree). Selama keduanya kosong, formulir secara sadar **tidak mengirim** dan memberi tahu pengunjung bahwa kanal resmi belum siap — pesan tidak pernah hilang diam-diam, tetapi jelas ini bukan konfigurasi launch.
+2. **Aktifkan kontak** di `_data/site.yml`: isi `contact_email` **atau** `form_action` (endpoint form eksternal seperti Formspree). Selama keduanya kosong, formulir secara sadar **tidak mengirim** dan memberi tahu pengunjung bahwa kanal resmi belum siap - pesan tidak pernah hilang diam-diam, tetapi jelas ini bukan konfigurasi launch.
 3. (Opsional) Isi `socials` di `_data/site.yml` hanya dengan URL profil asli.
-4. Pastikan tidak ada nama individu yang muncul sebagai identitas publik — identitas situs selalu **Betta Dev Indonesia**.
+4. Pastikan tidak ada nama individu yang muncul sebagai identitas publik - identitas situs selalu **Betta Dev Indonesia**.
 5. Jalankan validasi: `npm run build` lalu `python3 scripts/check_links.py _site`.
 
 ## Deployment

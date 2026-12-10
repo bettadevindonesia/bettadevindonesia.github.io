@@ -1,5 +1,5 @@
 /*
- * Betta Dev Indonesia — main.js
+ * Betta Dev Indonesia - main.js
  * Vanilla JS, loaded with `defer`. Every feature is progressive
  * enhancement: without JS the site remains fully readable.
  */
@@ -174,7 +174,7 @@
       if (mode === "mailto" && email) {
         var data = new FormData(form);
         var subject = "[Website] " + (data.get("inquiry_category") || "General Inquiry") +
-          " — " + (data.get("name") || "Pengunjung");
+          " - " + (data.get("name") || "Pengunjung");
         var body = "Nama: " + (data.get("name") || "") + "\n" +
           "Email: " + (data.get("email") || "") + "\n" +
           "Organisasi: " + (data.get("organization") || "-") + "\n" +

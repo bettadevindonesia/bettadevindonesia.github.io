@@ -12,15 +12,15 @@ description: "Betta Dev Indonesia adalah mitra software engineering dan pendidik
 
 logo: /assets/brand/logo-bettadevindonesia.png
 logo_master: /assets/brand/logo-bettadevindonesia.jpeg
-logo_alt: "Logo Betta Dev Indonesia — pita geometris cyan-turquoise di dalam lingkaran terbuka"
+logo_alt: "Logo Betta Dev Indonesia - pita geometris cyan-turquoise di dalam lingkaran terbuka"
 favicon: /assets/brand/favicon-32.png
 favicon_large: /assets/brand/favicon-192.png
 apple_touch_icon: /assets/brand/apple-touch-icon.png
 og_image: /assets/images/og-image.png
 
 # --- Contact (fill before launch, see docs/deployment.md) ---
-contact_email: ""          # e.g. "halo@bettadevindonesia.id" — only when officially ready
-form_action: ""            # e.g. Formspree endpoint URL — takes precedence over mailto
+contact_email: ""          # e.g. "halo@bettadevindonesia.id" - only when officially ready
+form_action: ""            # e.g. Formspree endpoint URL - takes precedence over mailto
 
 # Social profiles: render only when a real URL is provided. Add entries like:
 # - name: GitHub

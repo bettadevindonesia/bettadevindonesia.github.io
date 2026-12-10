@@ -1,4 +1,4 @@
-# Engineering service catalogue. Edit here — /engineering/ and the homepage
+# Engineering service catalogue. Edit here - /engineering/ and the homepage
 # render from this file. `featured: true` surfaces a service on the homepage.
 # Do not promise timelines, SLAs, or outcomes that have not been validated
 # for a specific engagement.
@@ -6,7 +6,7 @@
 - name: Custom Software Development
   icon: code
   featured: true
-  summary: "Perangkat lunak yang dibangun dari kebutuhan operasional nyata — bukan dari template generik."
+  summary: "Perangkat lunak yang dibangun dari kebutuhan operasional nyata - bukan dari template generik."
   problem: "Proses bisnis berjalan di atas spreadsheet, aplikasi lepas, dan kebiasaan manual yang sulit diaudit dan sulit dikembangkan."
   approach: "Mulai dari pemetaan proses dan keputusan yang harus dibantu sistem, lalu bangun increment kecil yang bisa dipakai dan dievaluasi sebelum diperluas."
   deliverables:
@@ -57,12 +57,12 @@
     - "Rekomendasi indeks berdasarkan pola query nyata"
     - "Kebijakan backup dan pemulihan yang disepakati"
   technologies: [Relational modeling, Index strategy, Migration planning]
-  value: "Data tetap dapat dipercaya — dasar dari setiap keputusan yang diambil sistem."
+  value: "Data tetap dapat dipercaya - dasar dari setiap keputusan yang diambil sistem."
 
 - name: System Integration
   icon: plug
   featured: false
-  summary: "Menghubungkan sistem yang sudah ada — pembayaran, messaging, layanan pihak ketiga — tanpa mengorbankan keandalan."
+  summary: "Menghubungkan sistem yang sudah ada - pembayaran, messaging, layanan pihak ketiga - tanpa mengorbankan keandalan."
   problem: "Data harus disalin manual antar sistem; tidak ada sumber kebenaran tunggal dan kesalahan baru diketahui setelah berdampak ke pengguna."
   approach: "Integrasi diperlakukan sebagai sistem tersendiri: adapter per integrasi, antrean untuk beban tidak menentu, dan observability pada setiap hop."
   deliverables:
@@ -85,7 +85,7 @@
     - "Perbaikan fondasi: test, CI, dan struktur kode"
     - "Dokumentasi perilaku sistem eksisting"
   technologies: [Legacy assessment, Incremental refactor, CI/CD]
-  value: "Sistem lama tetap berjalan sambil kemampuan berubahnya dipulihkan — tanpa taruhan rewrite total."
+  value: "Sistem lama tetap berjalan sambil kemampuan berubahnya dipulihkan - tanpa taruhan rewrite total."
 
 - name: Infrastructure & DevOps
   icon: layers
@@ -99,7 +99,7 @@
     - "Health check, logging, dan alert dasar"
     - "Runbook deployment dan rollback"
   technologies: [GitHub Actions, Containers, Reverse proxies]
-  value: "Rilis yang dapat diprediksi — dan kesalahan yang ditemukan sebelum pengguna yang menemukannya."
+  value: "Rilis yang dapat diprediksi - dan kesalahan yang ditemukan sebelum pengguna yang menemukannya."
 
 - name: Technical Consultation
   icon: compass
@@ -113,7 +113,7 @@
     - "Rencana bertahap dengan titik evaluasi"
     - "Sesi review bersama tim internal"
   technologies: [Architecture review, Technology evaluation, Risk analysis]
-  value: "Keputusan yang bisa dijelaskan — kepada tim, manajemen, dan diri Anda di masa depan."
+  value: "Keputusan yang bisa dijelaskan - kepada tim, manajemen, dan diri Anda di masa depan."
 
 - name: Software Maintenance
   icon: shield

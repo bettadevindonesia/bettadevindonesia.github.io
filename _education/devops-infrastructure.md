@@ -17,7 +17,7 @@ learning_outcomes:
 
 ## Pendekatan pembelajaran
 
-DevOps diajarkan dari rasa sakit yang paling umum: rilis manual yang hanya bisa dilakukan satu orang. Peserta membangun pipeline untuk aplikasinya sendiri secara bertahap — build yang dapat diulang, pengujian otomatis, deployment yang dapat dibatalkan — hingga rilis menjadi rutinitas yang tenang.
+DevOps diajarkan dari rasa sakit yang paling umum: rilis manual yang hanya bisa dilakukan satu orang. Peserta membangun pipeline untuk aplikasinya sendiri secara bertahap - build yang dapat diulang, pengujian otomatis, deployment yang dapat dibatalkan - hingga rilis menjadi rutinitas yang tenang.
 
 ## Proyek yang dibangun peserta
 

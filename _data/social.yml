@@ -1,7 +1,7 @@
 # Social profiles are read from _data/site.yml (`socials`).
 # This file intentionally stays as documentation of supported icon names:
 # github, linkedin, instagram, youtube, x, mail
-# Add real profile URLs only — never publish placeholder accounts.
+# Add real profile URLs only - never publish placeholder accounts.
 supported_icons:
   - github
   - linkedin

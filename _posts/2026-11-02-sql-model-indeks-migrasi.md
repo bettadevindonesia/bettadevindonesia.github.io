@@ -6,7 +6,7 @@ tags: [SQL, PostgreSQL, Backend]
 author: Betta Dev Indonesia
 ---
 
-ORM membuat SQL terasa opsional — sampai query melambat, data menjadi ganda, atau migrasi gagal di produksi. Memahami SQL secara mendasar adalah perbedaan antara "bisa memakai database" dan "dapat mempertanggungjawabkan database".
+ORM membuat SQL terasa opsional - sampai query melambat, data menjadi ganda, atau migrasi gagal di produksi. Memahami SQL secara mendasar adalah perbedaan antara "bisa memakai database" dan "dapat mempertanggungjawabkan database".
 
 <!--more-->
 
@@ -57,10 +57,10 @@ Perubahan skema adalah perubahan kode: berversi, dapat diulang dari nol, dan cuk
 1. Tambah kolom/tabel baru sebagai *nullable* atau dengan default aman.
 2. Isi data lama secara bertahap (backfill) dalam batch kecil.
 3. Pindahkan pembacaan aplikasi ke kolom baru.
-4. Baru kemudian terapkan `NOT NULL` dan hapus kolom lama — pada rilis berikutnya.
+4. Baru kemudian terapkan `NOT NULL` dan hapus kolom lama - pada rilis berikutnya.
 
 Dengan urutan ini, setiap langkah dapat dibatalkan tanpa mengembalikan dunia ke keadaan semula.
 
 ## Penutup
 
-SQL bukan nostalgia era sebelum ORM. Ia adalah alat untuk menyatakan kebenaran data Anda secara eksplisit: invariant dalam constraint, performa dalam indeks yang terukur, dan perubahan dalam migrasi yang berversi. Backend developer yang menguasai tiga hal ini jarang takut mengubah sistemnya — dan itu kualitas yang sangat berharga.
+SQL bukan nostalgia era sebelum ORM. Ia adalah alat untuk menyatakan kebenaran data Anda secara eksplisit: invariant dalam constraint, performa dalam indeks yang terukur, dan perubahan dalam migrasi yang berversi. Backend developer yang menguasai tiga hal ini jarang takut mengubah sistemnya - dan itu kualitas yang sangat berharga.
