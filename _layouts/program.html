@@ -1,0 +1,84 @@
+---
+layout: default
+---
+<article>
+  <header class="border-b border-line bg-mist">
+    <div class="container-site py-10 lg:py-14">
+      {% include components/breadcrumb.html parent_label="Education" parent_url="/education/" current=page.title %}
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="badge-brand">{{ page.category }}</span>
+        {%- if page.level -%}<span class="badge-outline">{{ page.level }}</span>{%- endif -%}
+        {%- if page.status == "category" -%}<span class="badge-demo">Kategori program</span>{%- endif -%}
+        {%- if page.status == "partnership" -%}<span class="badge bg-ice text-success border border-line">Terbuka untuk kemitraan</span>{%- endif -%}
+      </div>
+      <h1 class="mt-5 max-w-4xl font-display text-[34px] font-extrabold leading-[1.15] tracking-tight text-midnight sm:text-[44px]">{{ page.title }}</h1>
+      <p class="mt-4 max-w-3xl text-[18px] leading-relaxed text-muted">{{ page.description }}</p>
+    </div>
+  </header>
+
+  <div class="container-site py-10 lg:py-14">
+    {%- if page.status == "category" -%}
+    <div class="mb-10 flex gap-3 rounded-md2 border border-[#EAD9A8] bg-[#FFF6E0] p-5 text-[15px] leading-relaxed text-ink" role="note">
+      <svg class="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden="true"><use href="#icon-bulb"/></svg>
+      <p><strong>Kategori program:</strong> halaman ini menjelaskan arah materi dan hasil belajar yang dirancang. Kurikulum rinci, durasi, dan jadwal <strong>belum diterbitkan</strong> dan dibahas bersama calon mitra sesuai konteks peserta — kami tidak menjanjikan jadwal atau sertifikasi yang belum ada.</p>
+    </div>
+    {%- endif -%}
+
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div class="min-w-0 space-y-12">
+        {%- if page.learning_outcomes -%}
+        <section aria-labelledby="outcomes-title">
+          <h2 id="outcomes-title" class="font-display text-[24px] font-bold text-midnight">Yang akan Anda pelajari &amp; bangun</h2>
+          <ul class="mt-4 space-y-2.5">
+            {%- for outcome in page.learning_outcomes -%}
+            <li class="flex items-start gap-2.5 text-[16px] text-ink/85">
+              <svg class="mt-1 h-4 w-4 shrink-0 text-brand-deep" aria-hidden="true"><use href="#icon-check"/></svg>{{ outcome }}
+            </li>
+            {%- endfor -%}
+          </ul>
+        </section>
+        {%- endif -%}
+
+        <div class="prose-bdi" data-article-body>
+          {{ content }}
+        </div>
+      </div>
+
+      <aside class="no-print">
+        <div class="rounded-lg2 border border-line bg-mist p-6 lg:sticky lg:top-24">
+          <p class="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-brand-deep">Profil program</p>
+          <dl class="mt-4 space-y-4 text-[15px]">
+            <div>
+              <dt class="font-semibold text-muted">Kategori</dt>
+              <dd class="mt-0.5 font-medium text-ink">{{ page.category }}</dd>
+            </div>
+            {%- if page.level -%}
+            <div>
+              <dt class="font-semibold text-muted">Level</dt>
+              <dd class="mt-0.5 font-medium text-ink">{{ page.level }}</dd>
+            </div>
+            {%- endif -%}
+            {%- if page.duration -%}
+            <div>
+              <dt class="font-semibold text-muted">Durasi</dt>
+              <dd class="mt-0.5 font-medium text-ink">{{ page.duration }}</dd>
+            </div>
+            {%- endif -%}
+            {%- if page.audience -%}
+            <div>
+              <dt class="font-semibold text-muted">Untuk siapa</dt>
+              <dd class="mt-1.5 space-y-1">
+                {%- for aud in page.audience -%}<p class="text-ink/85">{{ aud }}</p>{%- endfor -%}
+              </dd>
+            </div>
+            {%- endif -%}
+          </dl>
+          <a href="{{ '/contact/' | relative_url }}?intent=education" class="btn-primary mt-6 w-full">Diskusikan Kemitraan</a>
+          <p class="mt-3 text-center text-[13px] text-muted">Ceritakan konteks peserta Anda — program disesuaikan dari sana.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+{% include components/cta-section.html title="Mencari mitra edukasi teknologi?" text="Mari bangun program pembelajaran praktis bersama — berbasis proyek, kolaboratif, dan sesuai kebutuhan peserta Anda." primary_label="Discuss an Education Partnership" primary_url="/contact/?intent=education" secondary_label="Explore Learning Resources" secondary_url="/insights/" %}

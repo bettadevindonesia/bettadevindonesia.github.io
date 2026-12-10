@@ -1,0 +1,24 @@
+{%- comment -%}
+  Reusable CTA band. Params: eyebrow, title, text, primary_label, primary_url,
+  secondary_label, secondary_url. Body copy defaults to a neutral invitation.
+{%- endcomment -%}
+<section class="no-print bg-midnight" aria-labelledby="cta-title">
+  <div class="container-site py-16 lg:py-20">
+    <div class="mx-auto max-w-3xl text-center">
+      {%- if include.eyebrow -%}<p class="eyebrow !text-brand">{{ include.eyebrow }}</p>{%- endif -%}
+      <h2 id="cta-title" class="mt-4 font-display text-[32px] font-extrabold leading-tight text-white sm:text-[40px]">{{ include.title | default: "Punya tantangan teknis? Mari diskusikan." }}</h2>
+      {%- if include.text -%}<p class="mx-auto mt-4 max-w-2xl text-[17px] leading-relaxed text-white/75">{{ include.text }}</p>{%- endif -%}
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a href="{{ include.primary_url | default: '/contact/' | relative_url }}" class="btn-primary btn-lg">
+          {{ include.primary_label | default: "Diskusikan Kebutuhan Anda" }}
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+        </a>
+        {%- if include.secondary_label -%}
+        <a href="{{ include.secondary_url | relative_url }}" class="btn-lg inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/30 px-8 font-display text-[15px] font-bold text-white transition-colors duration-150 hover:border-brand hover:text-brand">
+          {{ include.secondary_label }}
+        </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>

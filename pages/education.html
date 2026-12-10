@@ -1,0 +1,117 @@
+---
+layout: default
+title: Education
+description: "Mitra edukasi IT Betta Dev Indonesia: pelatihan programming, web development, backend engineering, mentoring, dan workshop berbasis proyek untuk individu, institusi, dan organisasi."
+seo_title: "Edukasi IT & Kemitraan Pelatihan Programming"
+permalink: /education/
+---
+
+<section class="bg-mist">
+  <div class="container-site py-12 lg:py-16">
+    {% include components/breadcrumb.html current="Education" %}
+    <div class="mt-6 grid items-end gap-8 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h1 class="max-w-2xl font-display text-[38px] font-extrabold leading-[1.1] tracking-tight text-midnight sm:text-[48px]">
+          Learn by building. <span class="text-brand-deep">Grow by collaborating.</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-[18px] leading-relaxed text-muted">
+          Kami membantu individu, institusi pendidikan, dan organisasi membangun kapabilitas IT
+          yang praktis — melalui proyek nyata, mentoring, dan kolaborasi. Program dirancang dari
+          konteks peserta, bukan dari katalog generik.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="{{ '/contact/' | relative_url }}?intent=education" class="btn-primary btn-lg">Discuss an Education Partnership</a>
+        <a href="{{ '/insights/' | relative_url }}" class="btn-ghost btn-lg">Explore Learning Resources</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container-site py-14 lg:py-20" aria-labelledby="approach-title">
+  {% include components/section-header.html eyebrow="Learning Approach" title="Cara kami merancang pembelajaran" %}
+  <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <article class="reveal card p-6">
+      <svg class="h-7 w-7 text-brand-deep" aria-hidden="true"><use href="#icon-code"/></svg>
+      <h3 class="mt-4 font-display text-[18px] font-bold text-midnight">Praktik sejak hari pertama</h3>
+      <p class="mt-2 text-[15px] leading-relaxed text-muted">Konsep diperkenalkan bersamaan dengan penggunaannya. Peserta menulis kode, bukan hanya mencatatnya.</p>
+    </article>
+    <article class="reveal card p-6">
+      <svg class="h-7 w-7 text-brand-deep" aria-hidden="true"><use href="#icon-layers"/></svg>
+      <h3 class="mt-4 font-display text-[18px] font-bold text-midnight">Berbasis proyek</h3>
+      <p class="mt-2 text-[15px] leading-relaxed text-muted">Setiap jalur berakhir pada artefak yang bisa ditunjukkan, dijalankan, dan dibahas alasannya.</p>
+    </article>
+    <article class="reveal card p-6">
+      <svg class="h-7 w-7 text-brand-deep" aria-hidden="true"><use href="#icon-users"/></svg>
+      <h3 class="mt-4 font-display text-[18px] font-bold text-midnight">Mentoring &amp; kolaborasi</h3>
+      <p class="mt-2 text-[15px] leading-relaxed text-muted">Review kode dan diskusi terbuka meniru cara tim software bekerja di dunia nyata.</p>
+    </article>
+    <article class="reveal card p-6">
+      <svg class="h-7 w-7 text-brand-deep" aria-hidden="true"><use href="#icon-book"/></svg>
+      <h3 class="mt-4 font-display text-[18px] font-bold text-midnight">Terhubung ke ekosistem</h3>
+      <p class="mt-2 text-[15px] leading-relaxed text-muted">Materi pelengkap diterbitkan sebagai Insights — dapat diakses siapa pun, kapan pun.</p>
+    </article>
+  </div>
+
+  <div class="mt-14 grid gap-6 lg:grid-cols-3" aria-label="Audiens program">
+    <article class="reveal rounded-lg2 border border-line bg-mist p-7">
+      <h3 class="font-display text-[20px] font-bold text-midnight">Individu &amp; pembelajar mandiri</h3>
+      <p class="mt-2.5 text-[15px] leading-relaxed text-muted">Fondasi programming dan web development dengan jalur proyek yang terstruktur dan umpan balik berkala.</p>
+    </article>
+    <article class="reveal rounded-lg2 border border-line bg-mist p-7">
+      <h3 class="font-display text-[20px] font-bold text-midnight">Institusi pendidikan</h3>
+      <p class="mt-2.5 text-[15px] leading-relaxed text-muted">Kemitraan workshop dan program pengayaan yang melengkapi kurikulum dengan praktik industri.</p>
+    </article>
+    <article class="reveal rounded-lg2 border border-line bg-mist p-7">
+      <h3 class="font-display text-[20px] font-bold text-midnight">Organisasi &amp; komunitas</h3>
+      <p class="mt-2.5 text-[15px] leading-relaxed text-muted">Pelatihan tim dan sesi berbagi yang disesuaikan dengan stack dan tantangan operasional mereka.</p>
+    </article>
+  </div>
+</section>
+
+<section class="border-t border-line bg-mist" aria-labelledby="programs-title">
+  <div class="container-site py-14 lg:py-20">
+    {% include components/section-header.html eyebrow="Program Categories" title="Kategori program" text="Label pada setiap kartu bersifat jujur: 'Kategori program' berarti arah materi sedang dirumuskan bersama mitra; 'Terbuka untuk kemitraan' berarti diskusi kemitraan dapat dimulai sekarang. Jadwal, durasi, dan sertifikasi tidak dijanjikan sebelum disepakati." %}
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {%- for program in site.education -%}
+        <div class="reveal">{% include components/education-card.html program=program %}</div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="container-site py-14 lg:py-20" aria-labelledby="methods-title">
+  {% include components/section-header.html eyebrow="Formats" title="Bentuk kolaborasi yang tersedia untuk didiskusikan" %}
+  <div class="mt-8 grid gap-4 sm:grid-cols-2">
+    <div class="reveal flex gap-4 rounded-md2 border border-line p-6">
+      <svg class="h-6 w-6 shrink-0 text-brand-deep" aria-hidden="true"><use href="#icon-bulb"/></svg>
+      <div>
+        <h3 class="font-display text-[17px] font-bold text-midnight">Workshop teknis</h3>
+        <p class="mt-1 text-[15px] leading-relaxed text-muted">Sesi intensif berdurasi terbatas dengan topik spesifik — format dan tanggal dibahas bersama penyelenggara.</p>
+      </div>
+    </div>
+    <div class="reveal flex gap-4 rounded-md2 border border-line p-6">
+      <svg class="h-6 w-6 shrink-0 text-brand-deep" aria-hidden="true"><use href="#icon-users"/></svg>
+      <div>
+        <h3 class="font-display text-[17px] font-bold text-midnight">Mentoring &amp; pendampingan proyek</h3>
+        <p class="mt-1 text-[15px] leading-relaxed text-muted">Pendampingan berkala untuk individu atau tim kecil yang sedang membangun portofolio atau sistem nyata.</p>
+      </div>
+    </div>
+    <div class="reveal flex gap-4 rounded-md2 border border-line p-6">
+      <svg class="h-6 w-6 shrink-0 text-brand-deep" aria-hidden="true"><use href="#icon-globe"/></svg>
+      <div>
+        <h3 class="font-display text-[17px] font-bold text-midnight">Kemitraan institusi</h3>
+        <p class="mt-1 text-[15px] leading-relaxed text-muted">Penyelarasan materi dengan kebutuhan kurikulum dan tujuan institusi — dimulai dari discovery bersama.</p>
+      </div>
+    </div>
+    <div class="reveal flex gap-4 rounded-md2 border border-line p-6">
+      <svg class="h-6 w-6 shrink-0 text-brand-deep" aria-hidden="true"><use href="#icon-book"/></svg>
+      <div>
+        <h3 class="font-display text-[17px] font-bold text-midnight">Sumber belajar terbuka</h3>
+        <p class="mt-1 text-[15px] leading-relaxed text-muted">Artikel dan tutorial di <a href="{{ '/insights/' | relative_url }}" class="font-medium text-brand-deep underline decoration-brand/40 underline-offset-4">Insights</a> dapat digunakan sebagai bahan belajar mandiri dan bahan ajar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include components/cta-section.html title="Looking for a technology education partner?" text="Let's build a practical learning program together — ceritakan peserta Anda, konteksnya, dan hasil yang ingin dicapai." primary_label="Discuss an Education Partnership" primary_url="/contact/?intent=education" secondary_label="Explore Learning Resources" secondary_url="/insights/" %}

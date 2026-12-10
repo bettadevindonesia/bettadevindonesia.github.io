@@ -1,0 +1,8 @@
+{%- comment -%} Params: eyebrow, title, text, align ("center" optional), heading_level (default h2). {%- endcomment -%}
+{%- assign align = include.align | default: "left" -%}
+{%- assign level = include.heading_level | default: "h2" -%}
+<div class="{% if align == 'center' %}mx-auto max-w-3xl text-center{% else %}max-w-3xl{% endif %}">
+  {%- if include.eyebrow -%}<p class="eyebrow">{{ include.eyebrow }}</p>{%- endif -%}
+  <{{ level }} class="mt-3 font-display text-[30px] font-extrabold leading-[1.15] tracking-tight text-midnight sm:text-[36px]">{{ include.title }}</{{ level }}>
+  {%- if include.text -%}<p class="mt-4 text-[17px] leading-relaxed text-muted">{{ include.text }}</p>{%- endif -%}
+</div>

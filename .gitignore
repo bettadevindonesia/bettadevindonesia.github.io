@@ -1,0 +1,15 @@
+# Source brief & original logo dropped at the project root — reference
+# material only, never tracked or published (the tracked master logo
+# lives in assets/brand/).
+/DEVELOPMENT-BRIEF.md
+/logo-bettadevindonesia.jpeg
+
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+node_modules/
+assets/css/main.css
+*.log
+.DS_Store

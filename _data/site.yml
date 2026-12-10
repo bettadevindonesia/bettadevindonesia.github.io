@@ -1,0 +1,37 @@
+# Central site identity and contact configuration.
+# REQUIRED BEFORE LAUNCH:
+#   1. Set `url` in _config.yml to the production origin.
+#   2. Set `contact_email` below OR `form_action` below (pick one primary path).
+# Leaving both empty keeps the contact form in a safe, non-sending state:
+# the UI tells visitors no official address is published yet instead of
+# silently dropping their message. Never invent an address here.
+
+name: Betta Dev Indonesia
+tagline: Build Systems. Share Knowledge. Grow Together.
+description: "Betta Dev Indonesia adalah mitra software engineering dan pendidikan IT: membangun perangkat lunak berdasarkan kebutuhan nyata, serta membuka ruang belajar melalui proyek dan kolaborasi."
+
+logo: /assets/brand/logo-bettadevindonesia.png
+logo_master: /assets/brand/logo-bettadevindonesia.jpeg
+logo_alt: "Logo Betta Dev Indonesia — pita geometris cyan-turquoise di dalam lingkaran terbuka"
+favicon: /assets/brand/favicon-32.png
+favicon_large: /assets/brand/favicon-192.png
+apple_touch_icon: /assets/brand/apple-touch-icon.png
+og_image: /assets/images/og-image.png
+
+# --- Contact (fill before launch, see docs/deployment.md) ---
+contact_email: ""          # e.g. "halo@bettadevindonesia.id" — only when officially ready
+form_action: ""            # e.g. Formspree endpoint URL — takes precedence over mailto
+
+# Social profiles: render only when a real URL is provided. Add entries like:
+# - name: GitHub
+#   url: "https://github.com/..."
+#   icon: github
+socials: []
+
+# Inquiry intents used by the contact form (pages/contact.md mirrors these options).
+inquiry_categories:
+  - Software Development
+  - Technical Consultation
+  - Education Partnership
+  - Workshop & Training
+  - General Inquiry

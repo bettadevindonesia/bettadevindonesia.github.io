@@ -1,0 +1,24 @@
+---
+layout: default
+title: Halaman Tidak Ditemukan
+description: "Halaman yang Anda cari tidak tersedia di situs Betta Dev Indonesia."
+robots: noindex, follow
+permalink: /404.html
+---
+
+<section class="bg-mist">
+  <div class="container-site py-20 text-center lg:py-28">
+    <img src="{{ site.data.site.logo | relative_url }}" alt="" width="120" height="120" class="mx-auto h-28 w-28 opacity-90">
+    <p class="mt-8 font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-brand-deep">404 — Not Found</p>
+    <h1 class="mx-auto mt-4 max-w-xl font-display text-[36px] font-extrabold leading-tight text-midnight sm:text-[44px]">Halaman ini tidak ditemukan.</h1>
+    <p class="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-muted">
+      Mungkin URL berubah, atau tautan yang Anda ikuti menunjuk ke halaman yang belum diterbitkan.
+      Kembali ke jalur yang tersedia:
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="{{ '/' | relative_url }}" class="btn-primary btn-lg">Ke Beranda</a>
+      <a href="{{ '/insights/' | relative_url }}" class="btn-ghost btn-lg">Baca Insights</a>
+      <a href="{{ '/projects/' | relative_url }}" class="btn-ghost btn-lg">Lihat Projects</a>
+    </div>
+  </div>
+</section>

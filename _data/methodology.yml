@@ -1,0 +1,16 @@
+# Working methodology shared by the homepage and /engineering/.
+steps:
+  - name: Discovery
+    description: "Kenali masalah, pengguna, dan batasan nyata sebelum membicarakan solusi."
+  - name: Requirement Analysis
+    description: "Ubah kebutuhan menjadi ruang lingkup, kriteria penerimaan, dan daftar hal yang secara eksplisit di luar lingkup."
+  - name: Solution Design
+    description: "Rancang arsitektur dan model data yang cukup untuk bergerak, tanpa mengunci keputusan yang belum perlu dikunci."
+  - name: Development
+    description: "Bangun dalam increment kecil yang dapat dilihat, diuji, dan dievaluasi secara berkala."
+  - name: Testing & Validation
+    description: "Uji terhadap kriteria yang disepakati: fungsi, keamanan dasar, performa yang relevan, dan skenario kesalahan."
+  - name: Delivery
+    description: "Serah terima dengan dokumentasi, panduan operasional, dan rencana deployment yang dapat diulang."
+  - name: Maintenance & Improvement
+    description: "Rawat dan tingkatkan berdasarkan penggunaan nyata — bukan tebakan."

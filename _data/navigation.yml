@@ -1,0 +1,14 @@
+- label: Home
+  url: /
+- label: Engineering
+  url: /engineering/
+- label: Education
+  url: /education/
+- label: Projects
+  url: /projects/
+- label: Insights
+  url: /insights/
+- label: About
+  url: /about/
+- label: Contact
+  url: /contact/

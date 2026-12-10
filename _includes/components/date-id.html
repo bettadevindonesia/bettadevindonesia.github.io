@@ -1,0 +1,4 @@
+{%- comment -%} Indonesian date rendering. Param: date. Output: "10 Desember 2026". {%- endcomment -%}
+{%- assign month_num = include.date | date: "%-m" | minus: 1 -%}
+{%- assign month_names = "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember" | split: "," -%}
+{{- include.date | date: "%-d" }} {{ month_names[month_num] }} {{ include.date | date: "%Y" -}}

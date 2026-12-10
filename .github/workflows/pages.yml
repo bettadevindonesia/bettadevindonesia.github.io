@@ -1,0 +1,87 @@
+name: Deploy Jekyll site to Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      JEKYLL_ENV: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Determine baseurl
+        # Priority: repository variable JEKYLL_BASEURL > derived default.
+        # Derived default: "" for *.github.io repos and for custom-domain
+        # sites (non-empty `url:` in _config.yml); "/<repo>" otherwise
+        # (project sites). See docs/deployment.md.
+        run: |
+          BASE="${{ vars.JEKYLL_BASEURL }}"
+          NAME="${{ github.event.repository.name }}"
+          if [ -z "$BASE" ]; then
+            if [[ "$NAME" == *.github.io ]]; then
+              BASE=""
+            elif grep -Eq '^url:[[:space:]]+".+"' _config.yml; then
+              BASE=""
+            else
+              BASE="/$NAME"
+            fi
+          fi
+          echo "Using baseurl: '$BASE'"
+          echo "JEKYLL_BASEURL=$BASE" >> "$GITHUB_ENV"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Build TailwindCSS (production)
+        run: npm run build:css:prod
+
+      - name: Build Jekyll
+        run: bundle exec jekyll build --baseurl "$JEKYLL_BASEURL"
+
+      - name: Validate output and internal links
+        run: |
+          test -f _site/index.html
+          test -f _site/assets/css/main.css
+          test -f _site/sitemap.xml
+          test -f _site/robots.txt
+          python3 scripts/check_links.py _site "$JEKYLL_BASEURL"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,14 @@
+{%- comment -%} Param: service (entry from _data/services.yml). {%- endcomment -%}
+<article class="card group relative flex h-full flex-col p-6 sm:p-7" id="{{ include.service.name | slugify }}">
+  <div class="flex items-start justify-between gap-4">
+    <span class="inline-flex h-12 w-12 items-center justify-center rounded-md2 bg-ice text-brand-deep transition-colors duration-150 group-hover:bg-brand group-hover:text-midnight">
+      <svg class="h-6 w-6" aria-hidden="true"><use href="#icon-{{ include.service.icon }}"/></svg>
+    </span>
+    <svg class="h-5 w-5 text-line transition-colors duration-150 group-hover:text-brand-deep" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg>
+  </div>
+  <h3 class="mt-5 font-display text-[20px] font-bold leading-snug text-midnight">{{ include.service.name }}</h3>
+  <p class="mt-2.5 flex-1 text-[15px] leading-relaxed text-muted">{{ include.service.summary }}</p>
+  <a href="{{ '/engineering/' | relative_url }}#{{ include.service.name | slugify }}" class="card-hover-link" aria-label="Selengkapnya tentang {{ include.service.name | escape }}">
+    <span class="sr-only">Selengkapnya tentang {{ include.service.name | escape }}</span>
+  </a>
+</article>

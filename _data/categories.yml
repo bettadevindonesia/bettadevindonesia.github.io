@@ -1,0 +1,20 @@
+# Insight categories (MASTER-PROMPT §5.5). Slugs are URL- and filter-safe.
+categories:
+  - slug: engineering
+    label: Engineering
+  - slug: programming
+    label: Programming
+  - slug: open-source
+    label: Open Source
+  - slug: developer-tools
+    label: Developer Tools
+  - slug: databases
+    label: Databases
+  - slug: infrastructure
+    label: Infrastructure
+  - slug: tutorials
+    label: Tutorials
+  - slug: education
+    label: Education
+  - slug: community
+    label: Community

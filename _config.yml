@@ -1,0 +1,63 @@
+# Betta Dev Indonesia — Jekyll configuration
+# Centralized site settings. Content and credentials live in _data/, never here.
+
+title: Betta Dev Indonesia
+tagline: Build Systems. Share Knowledge. Grow Together.
+description: "Betta Dev Indonesia adalah mitra software engineering dan pendidikan IT: membangun perangkat lunak berdasarkan kebutuhan nyata, serta membuka ruang belajar melalui proyek dan kolaborasi."
+
+# IMPORTANT — set `url` to the production origin before launch (no trailing slash),
+# e.g. url: "https://bettadevindonesia.id" or the GitHub Pages origin.
+# Leave empty only for local development; canonical/OG URLs then stay relative.
+url: ""
+baseurl: "" # GitHub Actions overrides this for project-site deployments (see .github/workflows/pages.yml)
+
+lang: id
+timezone: Asia/Jakarta
+markdown: kramdown
+highlighter: rouge
+excerpt_separator: <!--more-->
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  education:
+    output: true
+    permalink: /education/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /insights/:title/
+      image: /assets/images/og-image.png
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+      image: /assets/images/og-image.png
+  - scope:
+      path: ""
+      type: education
+    values:
+      layout: program
+      image: /assets/images/og-image.png
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - package.json
+  - package-lock.json
+  - tailwind.config.js
+  - postcss.config.js
+  - docs/
+  - scripts/
+  - README.md
+  - MASTER-PROMPT.md
+  - logo-bettadevindonesia.jpeg
+  - .github/
+  - vendor/

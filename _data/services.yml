@@ -1,0 +1,130 @@
+# Engineering service catalogue. Edit here — /engineering/ and the homepage
+# render from this file. `featured: true` surfaces a service on the homepage.
+# Do not promise timelines, SLAs, or outcomes that have not been validated
+# for a specific engagement.
+
+- name: Custom Software Development
+  icon: code
+  featured: true
+  summary: "Perangkat lunak yang dibangun dari kebutuhan operasional nyata — bukan dari template generik."
+  problem: "Proses bisnis berjalan di atas spreadsheet, aplikasi lepas, dan kebiasaan manual yang sulit diaudit dan sulit dikembangkan."
+  approach: "Mulai dari pemetaan proses dan keputusan yang harus dibantu sistem, lalu bangun increment kecil yang bisa dipakai dan dievaluasi sebelum diperluas."
+  deliverables:
+    - "Analisis kebutuhan & ruang lingkup tertulis"
+    - "Aplikasi sesuai kebutuhan yang disepakati"
+    - "Dokumentasi teknis dan operasional dasar"
+    - "Rencana rilis bertahap dan serah terima"
+  technologies: [Requirement analysis, System design, Iterative delivery]
+  value: "Sistem yang mengikuti cara tim Anda bekerja, bukan memaksa tim mengikuti cara template bekerja."
+
+- name: Web Application Development
+  icon: globe
+  featured: true
+  summary: "Aplikasi web untuk operasional internal, layanan pelanggan, dan portal dengan pengalaman yang cepat serta mudah dipelihara."
+  problem: "Pengguna membutuhkan akses dari banyak perangkat, tetapi proses yang ada masih bergantung pada satu komputer atau satu orang yang memegang datanya."
+  approach: "Arsitektur web yang sederhana dan terukur: render di server bila memungkinkan, JavaScript hanya pada bagian yang memang interaktif."
+  deliverables:
+    - "Web application dengan alur pengguna yang jelas"
+    - "Kontrol akses berbasis peran"
+    - "Optimasi performa dan aksesibilitas dasar"
+    - "Panduan pengelolaan konten/admin"
+  technologies: [SSR-first architecture, REST APIs, Responsive UI]
+  value: "Akses layanan yang konsisten dari browser, tanpa beban aplikasi desktop terpisah."
+
+- name: Backend & API Engineering
+  icon: server
+  featured: true
+  summary: "Backend dan API yang menjadi fondasi sistem: autentikasi, logika bisnis, integrasi, dan kontrak data yang stabil."
+  problem: "Fitur berhenti berkembang karena logika tersebar di klien, kontrak API tidak konsisten, dan perubahan kecil berisiko merusak banyak hal."
+  approach: "Kontrak API dirancang sebagai produk: versioning yang sadar, validasi di batas sistem, error yang dapat diprediksi, dan pengujian kontrak."
+  deliverables:
+    - "Desain API & dokumentasi kontrak"
+    - "Autentikasi dan otorisasi server-side"
+    - "Validasi input dan penanganan error terstruktur"
+    - "Strategi retry/idempotency untuk operasi kritis"
+  technologies: [REST API design, Authentication, Queue & background jobs]
+  value: "Fondasi yang membuat fitur berikutnya lebih murah dan lebih aman untuk dibangun."
+
+- name: Database Architecture
+  icon: database
+  featured: true
+  summary: "Pemodelan data, skema, indeks, dan strategi migrasi yang menjaga integritas saat volume dan kompleksitas tumbuh."
+  problem: "Data ganda, query melambat, dan migrasi manual membuat tim takut mengubah struktur data yang menopang operasional."
+  approach: "Model data dimulai dari fakta bisnis dan invariant-nya: apa yang selalu benar, apa yang boleh berubah, dan bagaimana riwayat dipertahankan."
+  deliverables:
+    - "Entity & relationship model"
+    - "Skema database dan rencana migrasi"
+    - "Rekomendasi indeks berdasarkan pola query nyata"
+    - "Kebijakan backup dan pemulihan yang disepakati"
+  technologies: [Relational modeling, Index strategy, Migration planning]
+  value: "Data tetap dapat dipercaya — dasar dari setiap keputusan yang diambil sistem."
+
+- name: System Integration
+  icon: plug
+  featured: false
+  summary: "Menghubungkan sistem yang sudah ada — pembayaran, messaging, layanan pihak ketiga — tanpa mengorbankan keandalan."
+  problem: "Data harus disalin manual antar sistem; tidak ada sumber kebenaran tunggal dan kesalahan baru diketahui setelah berdampak ke pengguna."
+  approach: "Integrasi diperlakukan sebagai sistem tersendiri: adapter per integrasi, antrean untuk beban tidak menentu, dan observability pada setiap hop."
+  deliverables:
+    - "Peta integrasi & kontrak antar sistem"
+    - "Adapter layanan eksternal"
+    - "Mekanisme retry, timeout, dan dead-letter handling"
+    - "Log & monitoring kegagalan integrasi"
+  technologies: [Webhook handling, Message queues, Third-party APIs]
+  value: "Satu alur data yang terpantau, bukan rantai salin-tempel yang rapuh."
+
+- name: Software Modernization
+  icon: refresh
+  featured: false
+  summary: "Memperbaiki sistem lama secara bertahap: perilaku dipertahankan, risiko diturunkan, fondasi diperbarui."
+  problem: "Sistem masih menghasilkan nilai, tetapi sulit diubah, didokumentasikan minim, dan bergantung pada pengetahuan satu-dua orang."
+  approach: "Modernisasi inkremental: stabilisasikan dengan pengujian karakterisasi dulu, lalu perbaiki per bagian di balik batas yang jelas."
+  deliverables:
+    - "Audit kondisi sistem & risiko utama"
+    - "Peta modernisasi bertahap (bukan rewrite total)"
+    - "Perbaikan fondasi: test, CI, dan struktur kode"
+    - "Dokumentasi perilaku sistem eksisting"
+  technologies: [Legacy assessment, Incremental refactor, CI/CD]
+  value: "Sistem lama tetap berjalan sambil kemampuan berubahnya dipulihkan — tanpa taruhan rewrite total."
+
+- name: Infrastructure & DevOps
+  icon: layers
+  featured: false
+  summary: "Lingkungan build, deployment, dan observabilitas yang membuat rilis menjadi rutinitas yang tenang."
+  problem: "Deployment manual yang hanya bisa dilakukan satu orang; tidak ada staging yang menyerupai produksi; percobaan pertama selalu di produksi."
+  approach: "Otomatisasi mulai dari yang paling menyakitkan: build yang dapat diulang, deployment yang dapat dibatalkan, dan log yang bisa menjawab pertanyaan."
+  deliverables:
+    - "Pipeline CI/CD untuk build & deploy"
+    - "Konfigurasi environment yang eksplisit dan aman"
+    - "Health check, logging, dan alert dasar"
+    - "Runbook deployment dan rollback"
+  technologies: [GitHub Actions, Containers, Reverse proxies]
+  value: "Rilis yang dapat diprediksi — dan kesalahan yang ditemukan sebelum pengguna yang menemukannya."
+
+- name: Technical Consultation
+  icon: compass
+  featured: true
+  summary: "Pendampingan pengambilan keputusan teknis: arsitektur, pemilihan teknologi, dan evaluasi risiko sebelum investasi besar."
+  problem: "Keputusan teknis harus diambil sekarang, tetapi tradeoff-nya tidak jelas dan konsekuensinya baru terasa berbulan-bulan kemudian."
+  approach: "Sesi terstruktur: rumuskan keputusan, uji asumsi terhadap konteks Anda, lalu dokumentasikan opsi, tradeoff, dan rekomendasinya."
+  deliverables:
+    - "Analisis opsi dengan tradeoff eksplisit"
+    - "Rekomendasi arsitektur/teknologi tertulis"
+    - "Rencana bertahap dengan titik evaluasi"
+    - "Sesi review bersama tim internal"
+  technologies: [Architecture review, Technology evaluation, Risk analysis]
+  value: "Keputusan yang bisa dijelaskan — kepada tim, manajemen, dan diri Anda di masa depan."
+
+- name: Software Maintenance
+  icon: shield
+  featured: false
+  summary: "Pemeliharaan berkelanjutan: perbaikan, penyesuaian kebutuhan, dan peningkatan kecil yang menjaga sistem tetap relevan."
+  problem: "Sistem yang sudah berjalan terus berubah kebutuhannya, tetapi tidak ada yang merawatnya sampai masalahnya menjadi darurat."
+  approach: "Kapasitas perbaikan yang terencana dan terlihat: backlog transparan, perubahan kecil terverifikasi, dan komunikasi status yang rutin."
+  deliverables:
+    - "Perbaikan bug dan penyesuaian kebutuhan"
+    - "Pembaruan dependensi keamanan"
+    - "Laporan status dan prioritas berkala"
+    - "Backlog teknis yang terdokumentasi"
+  technologies: [Bug triage, Dependency updates, Release notes]
+  value: "Sistem yang dirawat secara terlihat, bukan diperbaiki dalam mode darurat."

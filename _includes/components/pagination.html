@@ -1,0 +1,26 @@
+{%- comment -%}
+  Simple pagination component. Params: current, total, base_url.
+  Renders only when total > 1. Page 1 lives at base_url, others at base_url/pageN/.
+{%- endcomment -%}
+{%- if include.total > 1 -%}
+<nav aria-label="Pagination" class="mt-12 flex items-center justify-center gap-2">
+  {%- if include.current > 1 -%}
+    {%- assign prev_url = include.base_url -%}
+    {%- if include.current > 2 -%}{%- assign prev_url = include.base_url | append: "page" | append: include.current | minus: 1 | append: "/" -%}{%- endif -%}
+    <a href="{{ prev_url | relative_url }}" class="filter-chip" rel="prev">Sebelumnya</a>
+  {%- endif -%}
+  {%- for p in (1..include.total) -%}
+    {%- if p == include.current -%}
+      <span class="filter-chip" aria-current="page">{{ p }}</span>
+    {%- else -%}
+      {%- assign page_url = include.base_url -%}
+      {%- if p > 1 -%}{%- assign page_url = include.base_url | append: "page" | append: p | append: "/" -%}{%- endif -%}
+      <a href="{{ page_url | relative_url }}" class="filter-chip">{{ p }}</a>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if include.current < include.total -%}
+    {%- assign next_url = include.base_url | append: "page" | append: include.current | plus: 1 | append: "/" -%}
+    <a href="{{ next_url | relative_url }}" class="filter-chip" rel="next">Berikutnya</a>
+  {%- endif -%}
+</nav>
+{%- endif -%}

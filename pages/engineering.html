@@ -1,0 +1,100 @@
+---
+layout: default
+title: Engineering
+description: "Jasa software development, backend & API engineering, database architecture, system integration, dan konsultasi teknis dari Betta Dev Indonesia — berangkat dari masalah bisnis, bukan template."
+seo_title: "Jasa Software Development & Engineering Partner"
+permalink: /engineering/
+---
+
+<section class="bg-mist">
+  <div class="container-site py-12 lg:py-16">
+    {% include components/breadcrumb.html current="Engineering" %}
+    <div class="mt-6 grid items-end gap-8 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h1 class="max-w-2xl font-display text-[38px] font-extrabold leading-[1.1] tracking-tight text-midnight sm:text-[48px]">
+          Software dibangun di sekitar <span class="text-brand-deep">kebutuhan nyata.</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-[18px] leading-relaxed text-muted">
+          Setiap layanan di bawah dijelaskan dengan cara yang sama: masalah bisnis apa yang
+          diselesaikannya, bagaimana kami mendekatinya secara engineering, apa yang Anda terima
+          sebagai deliverable, dan nilai apa yang dapat diharap.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="{{ '/contact/' | relative_url }}?intent=software" class="btn-primary btn-lg">Let's Discuss Your Project</a>
+        <a href="{{ '/projects/' | relative_url }}" class="btn-ghost btn-lg">Explore Our Projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container-site py-14 lg:py-20" aria-label="Layanan engineering">
+  <div class="space-y-6">
+    {%- for service in site.data.services -%}
+    <article class="reveal grid gap-8 rounded-lg2 border border-line bg-white p-7 shadow-soft sm:p-10 lg:grid-cols-[300px_1fr]" id="{{ service.name | slugify }}">
+      <div>
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-md2 bg-ice text-brand-deep">
+          <svg class="h-6 w-6" aria-hidden="true"><use href="#icon-{{ service.icon }}"/></svg>
+        </span>
+        <h2 class="mt-4 font-display text-[24px] font-extrabold leading-tight text-midnight">{{ service.name }}</h2>
+        <p class="mt-2 text-[15px] leading-relaxed text-muted">{{ service.summary }}</p>
+        {%- if service.technologies -%}
+        <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Pertimbangan teknologi">
+          {%- for tech in service.technologies -%}<li class="tag-chip">{{ tech }}</li>{%- endfor -%}
+        </ul>
+        {%- endif -%}
+      </div>
+      <div class="grid gap-6 sm:grid-cols-2">
+        <div>
+          <h3 class="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-brand-deep">Masalah bisnis</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-ink/85">{{ service.problem }}</p>
+        </div>
+        <div>
+          <h3 class="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-brand-deep">Pendekatan engineering</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-ink/85">{{ service.approach }}</p>
+        </div>
+        <div>
+          <h3 class="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-brand-deep">Deliverables</h3>
+          <ul class="mt-2 space-y-1.5">
+            {%- for item in service.deliverables -%}
+            <li class="flex items-start gap-2 text-[15px] text-ink/85">
+              <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-deep" aria-hidden="true"><use href="#icon-check"/></svg>{{ item }}
+            </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        <div class="rounded-md2 bg-ice p-5">
+          <h3 class="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-brand-deep">Nilai yang diharapkan</h3>
+          <p class="mt-2 text-[15px] font-medium leading-relaxed text-ink">{{ service.value }}</p>
+        </div>
+      </div>
+    </article>
+    {%- endfor -%}
+  </div>
+  <p class="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
+    Catatan transparansi: halaman ini tidak menjanjikan timeline, SLA, atau outcome tertentu.
+    Estimasi hanya diberikan setelah discovery dan requirement analysis untuk konteks spesifik Anda.
+  </p>
+</section>
+
+<section class="border-t border-line bg-mist" aria-labelledby="method-title">
+  <div class="container-site py-16 lg:py-20">
+    {% include components/section-header.html eyebrow="Working Methodology" title="Tujuh tahap, tanpa jalan pintas yang disembunyikan" text="Metodologi ini berlaku untuk pekerjaan engineering kami — terlihat sejak diskusi pertama hingga purna serah." %}
+    <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {%- for step in site.data.methodology.steps -%}
+      <li class="reveal rounded-md2 border border-line bg-white p-6 shadow-soft">
+        <p class="font-mono text-[12px] font-medium text-brand-deep">Tahap {{ forloop.index }} / 07</p>
+        <h3 class="mt-2 font-display text-[19px] font-bold text-midnight">{{ step.name }}</h3>
+        <p class="mt-2 text-[15px] leading-relaxed text-muted">{{ step.description }}</p>
+      </li>
+      {%- endfor -%}
+      <li class="reveal flex flex-col justify-center rounded-md2 bg-midnight p-6">
+        <p class="font-display text-[18px] font-bold leading-snug text-white">Have a system to build or improve?</p>
+        <p class="mt-2 text-[15px] leading-relaxed text-white/75">Let's discuss the technical requirements.</p>
+        <a href="{{ '/contact/' | relative_url }}?intent=consultation" class="btn-primary mt-5 self-start">Mulai dari Discovery</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{% include components/cta-section.html title="Have a system to build or improve?" text="Let's discuss the technical requirements — mulai dari masalahnya, bukan dari daftar fitur template." primary_label="Let's Discuss Your Project" primary_url="/contact/?intent=software" secondary_label="Explore Our Projects" secondary_url="/projects/" %}

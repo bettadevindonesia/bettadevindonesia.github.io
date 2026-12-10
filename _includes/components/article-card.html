@@ -1,0 +1,25 @@
+{%- comment -%} Param: post. Adds data-category for the Insights filter when present. {%- endcomment -%}
+<article class="card group relative flex h-full flex-col p-6 sm:p-7"{% if include.post.category %} data-category="{{ include.post.category | slugify }}"{% endif %}>
+  <div class="flex flex-wrap items-center gap-2">
+    {%- if include.post.category -%}<span class="badge-brand">{{ include.post.category }}</span>{%- endif -%}
+    <span class="inline-flex items-center gap-1.5 font-mono text-[12px] text-muted">
+      <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-clock"/></svg>
+      {% include components/reading-time.html content=include.post.content %}
+    </span>
+  </div>
+  <h3 class="mt-4 font-display text-[20px] font-bold leading-snug text-midnight">
+    <a href="{{ include.post.url | relative_url }}" class="transition-colors duration-150 group-hover:text-brand-deep">{{ include.post.title }}</a>
+  </h3>
+  <p class="mt-2.5 flex-1 text-[15px] leading-relaxed text-muted">
+    {{ include.post.description | default: include.post.excerpt | strip_html | truncatewords: 28 }}
+  </p>
+  <p class="mt-5 flex items-center justify-between gap-3">
+    <time datetime="{{ include.post.date | date_to_xmlschema }}" class="font-mono text-[12px] text-muted">
+      {% include components/date-id.html date=include.post.date %}
+    </time>
+    <span class="inline-flex items-center gap-1.5 font-display text-sm font-bold text-brand-deep">
+      Baca
+      <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+    </span>
+  </p>
+</article>

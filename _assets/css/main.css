@@ -1,0 +1,273 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Betta Dev Indonesia — Design tokens (MASTER-PROMPT §4)
+   Source file: _assets/css/main.css
+   Built output: assets/css/main.css (npm run build:css)
+   ============================================================ */
+:root {
+  --color-brand-primary: #08B8D2;
+  --color-brand-secondary: #079DBB;
+  --color-brand-deep: #087F98;
+  --color-midnight: #102A35;
+  --color-text-primary: #172B35;
+  --color-text-secondary: #607781;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F4F9FA;
+  --color-surface-ice: #E8F8FB;
+  --color-border: #DCE7EA;
+  --color-success: #16845B;
+  --color-warning: #B7791F;
+  --color-danger: #D44747;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-brand-primary);
+    color: var(--color-midnight);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: min(1200px, 100% - 2rem);
+    margin-inline: auto;
+  }
+  .container-wide {
+    width: min(1320px, 100% - 2rem);
+    margin-inline: auto;
+  }
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+  .eyebrow {
+    @apply font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-brand-deep;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-display text-sm font-bold leading-none transition-colors duration-150;
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-midnight hover:bg-brand-secondary hover:text-white;
+  }
+  .btn-secondary {
+    @apply btn bg-midnight text-white hover:bg-ink;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white text-ink hover:border-brand hover:text-brand-deep;
+  }
+  .btn-lg {
+    min-height: 52px;
+    padding: 0.875rem 2rem;
+    font-size: 15px;
+  }
+  .btn:disabled {
+    @apply opacity-50 pointer-events-none;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[12px] font-medium leading-tight;
+  }
+  .badge-brand {
+    @apply badge bg-ice text-brand-deep border border-line;
+  }
+  .badge-demo {
+    @apply badge bg-[#FFF6E0] text-warning border border-[#EAD9A8];
+  }
+  .badge-dark {
+    @apply badge bg-midnight text-white;
+  }
+  .badge-outline {
+    @apply badge border border-line bg-white text-muted;
+  }
+
+  /* Cards */
+  .card {
+    @apply rounded-lg2 border border-line bg-white shadow-soft transition duration-150 hover:shadow-lift hover:-translate-y-0.5;
+  }
+  .card-hover-link {
+    @apply absolute inset-0;
+  }
+
+  /* Forms */
+  .form-label {
+    @apply block text-sm font-semibold text-ink mb-1.5;
+  }
+  .form-field {
+    @apply block w-full rounded-md2 border border-line bg-white px-4 py-3 text-[15px] text-ink placeholder:text-muted/70 transition-colors duration-150 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30;
+  }
+  .form-field:disabled {
+    @apply bg-mist opacity-60;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply relative px-1 py-2 font-display text-[15px] font-semibold text-ink transition-colors duration-150 hover:text-brand-deep;
+  }
+  .nav-link.is-active {
+    @apply text-brand-deep;
+  }
+  .nav-link.is-active::after {
+    content: "";
+    @apply absolute left-1 right-1 -bottom-0.5 h-0.5 rounded-full bg-brand;
+  }
+
+  .filter-chip {
+    @apply rounded-full border border-line bg-white px-4 py-2 font-display text-sm font-semibold text-muted transition duration-150 hover:border-brand hover:text-brand-deep;
+    min-height: 40px;
+  }
+  .filter-chip[aria-pressed="true"] {
+    @apply bg-midnight text-white border-midnight;
+  }
+
+  .tag-chip {
+    @apply badge-outline font-sans text-[13px];
+  }
+}
+
+/* ---------- Article body (hand-rolled prose, no typography plugin) ---------- */
+.prose-bdi {
+  @apply text-[17px] leading-[1.75] text-ink;
+}
+.prose-bdi > * + * {
+  margin-top: 1.4em;
+}
+.prose-bdi h2 {
+  @apply font-display text-[28px] font-bold leading-snug text-ink mt-12;
+  scroll-margin-top: 96px;
+}
+.prose-bdi h3 {
+  @apply font-display text-[22px] font-bold leading-snug text-ink mt-10;
+  scroll-margin-top: 96px;
+}
+.prose-bdi h4 {
+  @apply font-display text-[18px] font-bold text-ink mt-8;
+}
+.prose-bdi p {
+  margin-top: 1.25em;
+}
+.prose-bdi a {
+  @apply font-medium text-brand-deep underline decoration-brand/40 underline-offset-4 hover:decoration-brand;
+}
+.prose-bdi strong {
+  @apply font-semibold text-ink;
+}
+.prose-bdi ul,
+.prose-bdi ol {
+  margin-top: 1.25em;
+  padding-left: 1.5em;
+}
+.prose-bdi ul { list-style: disc; }
+.prose-bdi ol { list-style: decimal; }
+.prose-bdi li + li { margin-top: 0.4em; }
+.prose-bdi li::marker { color: var(--color-brand-deep); }
+.prose-bdi blockquote {
+  @apply border-l-4 border-brand bg-ice rounded-r-md2 px-5 py-4 text-ink;
+}
+.prose-bdi blockquote p { margin-top: 0; }
+.prose-bdi code {
+  @apply font-mono text-[0.88em] bg-ice text-brand-deep rounded px-1.5 py-0.5;
+}
+.prose-bdi pre {
+  @apply bg-midnight text-white rounded-md2 p-5 overflow-x-auto font-mono text-[14px] leading-relaxed mt-6;
+}
+.prose-bdi pre code {
+  @apply bg-transparent text-inherit p-0;
+}
+.prose-bdi hr {
+  @apply border-line my-10;
+}
+.prose-bdi img {
+  @apply rounded-lg2 border border-line my-6;
+}
+.prose-bdi table {
+  @apply w-full text-[15px] mt-6 border-collapse overflow-hidden rounded-md2;
+}
+.prose-bdi th {
+  @apply bg-mist text-left font-semibold px-4 py-3 border border-line;
+}
+.prose-bdi td {
+  @apply px-4 py-3 border border-line align-top;
+}
+
+/* ---------- Code highlight (Rouge output) ---------- */
+.highlight { @apply rounded-md2 overflow-hidden mt-6; }
+.highlight pre { margin-top: 0 !important; }
+.code-block,
+div.highlight {
+  margin-top: 1.5rem;
+}
+
+/* ---------- Table of contents ---------- */
+.toc-link {
+  @apply block py-1 text-sm text-muted hover:text-brand-deep transition-colors duration-150;
+}
+.toc-link.is-active {
+  @apply text-brand-deep font-semibold;
+}
+.toc-h3 { padding-left: 1rem; }
+
+/* ---------- Reveal motion (progressive enhancement) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.no-js .reveal,
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Geometric accent (logo-derived rhythm, pure CSS) ---------- */
+.geo-ring {
+  border: 10px solid var(--color-brand-primary);
+  border-radius: 9999px;
+  box-sizing: border-box;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { color: #000; }
+}

@@ -1,0 +1,49 @@
+<header class="no-print sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
+  <div class="container-wide flex h-[72px] items-center justify-between gap-4">
+    <a href="{{ '/' | relative_url }}" class="flex shrink-0 items-center gap-3" aria-label="{{ site.title }} — beranda">
+      <img src="{{ site.data.site.logo | relative_url }}" alt="" width="44" height="44" class="h-11 w-11">
+      <span class="leading-tight">
+        <span class="block font-display text-[17px] font-extrabold tracking-tight text-midnight">Betta Dev <span class="text-brand-deep">Indonesia</span></span>
+        <span class="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:block">Build · Share · Grow</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-6 lg:flex" aria-label="Navigasi utama">
+      {%- for item in site.data.navigation -%}
+        {%- assign is_active = false -%}
+        {%- if page.url == item.url -%}{%- assign is_active = true -%}{%- endif -%}
+        {%- if item.url == "/insights/" and page.layout == "post" -%}{%- assign is_active = true -%}{%- endif -%}
+        {%- if item.url == "/projects/" and page.layout == "project" -%}{%- assign is_active = true -%}{%- endif -%}
+        {%- if item.url == "/education/" and page.layout == "program" -%}{%- assign is_active = true -%}{%- endif -%}
+        <a href="{{ item.url | relative_url }}" class="nav-link{% if is_active %} is-active{% endif %}"{% if is_active %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="{{ '/contact/' | relative_url }}" class="btn-primary hidden md:inline-flex">
+        Diskusikan Proyek
+        <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+      </a>
+      <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-md2 border border-line text-ink lg:hidden"
+              aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle aria-label="Buka menu navigasi">
+        <svg class="h-6 w-6" aria-hidden="true"><use href="#icon-menu"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="hidden border-t border-line bg-white lg:hidden" aria-label="Navigasi seluler" data-mobile-nav>
+    <ul class="container-site flex flex-col py-4">
+      {%- for item in site.data.navigation -%}
+        <li>
+          <a href="{{ item.url | relative_url }}" class="flex items-center justify-between rounded-md2 px-3 py-3 font-display text-base font-semibold text-ink hover:bg-mist">
+            {{ item.label }}
+            <svg class="h-4 w-4 text-muted" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg>
+          </a>
+        </li>
+      {%- endfor -%}
+      <li class="pt-3">
+        <a href="{{ '/contact/' | relative_url }}" class="btn-primary w-full">Diskusikan Proyek Anda</a>
+      </li>
+    </ul>
+  </nav>
+</header>

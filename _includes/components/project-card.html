@@ -1,0 +1,31 @@
+{%- comment -%} Param: project (collection doc). Demonstration entries must carry status: demonstration. {%- endcomment -%}
+<article class="card group relative flex h-full flex-col overflow-hidden">
+  <div class="relative flex h-44 items-center justify-center overflow-hidden bg-midnight">
+    {%- if include.project.image and include.project.image != "/assets/images/og-image.png" -%}
+      <img src="{{ include.project.image | relative_url }}" alt="{{ include.project.image_alt | default: include.project.title | escape }}" class="h-full w-full object-cover" loading="lazy">
+    {%- else -%}
+      <img src="{{ site.data.site.logo | relative_url }}" alt="" aria-hidden="true" class="h-24 w-24 opacity-90" loading="lazy">
+      <div class="geo-ring absolute -right-10 -top-10 h-36 w-36 opacity-30" aria-hidden="true"></div>
+    {%- endif -%}
+    <div class="absolute left-4 top-4 flex gap-2">
+      <span class="badge-dark">{{ include.project.category }}</span>
+      {%- if include.project.status == "demonstration" -%}<span class="badge-demo">Demonstrasi</span>{%- endif -%}
+    </div>
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="font-display text-[20px] font-bold leading-snug text-midnight">{{ include.project.title }}</h3>
+    <p class="mt-2.5 flex-1 text-[15px] leading-relaxed text-muted">{{ include.project.description }}</p>
+    {%- if include.project.technologies -%}
+    <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Teknologi: {{ include.project.technologies | join: ', ' | escape }}">
+      {%- for tech in include.project.technologies limit: 4 -%}
+      <li class="tag-chip">{{ tech }}</li>
+      {%- endfor -%}
+    </ul>
+    {%- endif -%}
+    <p class="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold text-brand-deep">
+      Baca studi kasus
+      <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+    </p>
+  </div>
+  <a href="{{ include.project.url | relative_url }}" class="card-hover-link" aria-label="Studi kasus: {{ include.project.title | escape }}"></a>
+</article>

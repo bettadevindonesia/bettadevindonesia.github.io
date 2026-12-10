@@ -1,0 +1,72 @@
+---
+layout: default
+---
+<article>
+  <header class="border-b border-line bg-mist">
+    <div class="container-site py-10 lg:py-14">
+      {% include components/breadcrumb.html parent_label="Insights" parent_url="/insights/" current=page.category %}
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        {%- if page.category -%}<span class="badge-brand"><a href="{{ '/insights/' | relative_url }}#{{ page.category | slugify }}">{{ page.category }}</a></span>{%- endif -%}
+        {%- for tag in page.tags limit: 3 -%}<span class="tag-chip">{{ tag }}</span>{%- endfor -%}
+      </div>
+      <h1 class="mt-5 max-w-4xl font-display text-[34px] font-extrabold leading-[1.15] tracking-tight text-midnight sm:text-[46px]">{{ page.title }}</h1>
+      {%- if page.description -%}
+      <p class="mt-4 max-w-3xl text-[18px] leading-relaxed text-muted">{{ page.description }}</p>
+      {%- endif -%}
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+        <span class="font-semibold text-ink">{{ site.title }}</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{% include components/date-id.html date=page.date %}</time>
+        <span class="inline-flex items-center gap-1.5">
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-clock"/></svg>
+          {% include components/reading-time.html content=content %}
+        </span>
+        <span class="no-print inline-flex items-center gap-3">
+          <span class="sr-only">Bagikan artikel:</span>
+          <a class="inline-flex items-center gap-1.5 font-semibold text-brand-deep hover:underline"
+             href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-share"/></svg> X
+          </a>
+          <a class="inline-flex items-center gap-1.5 font-semibold text-brand-deep hover:underline"
+             href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">
+            <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-share"/></svg> LinkedIn
+          </a>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-site py-10 lg:py-14">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <div class="prose-bdi min-w-0" data-article-body>
+        {{ content }}
+      </div>
+      <aside class="no-print order-first lg:order-last" data-toc-wrap hidden>
+        <div class="lg:sticky lg:top-24">
+          <p class="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-brand-deep">Daftar Isi</p>
+          <nav aria-label="Daftar isi artikel" data-toc class="mt-3 border-l-2 border-line pl-4"></nav>
+        </div>
+      </aside>
+    </div>
+  </div>
+</article>
+
+{%- assign related = site.posts | where: "category", page.category | where_exp: "p", "p.url != page.url" | limit: 3 -%}
+{%- if related.size > 0 -%}
+<section class="no-print border-t border-line bg-mist" aria-labelledby="related-title">
+  <div class="container-site py-12 lg:py-16">
+    {% include components/section-header.html eyebrow="Insights" title="Artikel terkait" %}
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {%- for post in related -%}
+        {% include components/article-card.html post=post %}
+      {%- endfor -%}
+    </div>
+    <p class="mt-8">
+      <a href="{{ '/insights/' | relative_url }}" class="btn-ghost">Semua artikel
+        <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+      </a>
+    </p>
+  </div>
+</section>
+{%- endif -%}
+
+{% include components/cta-section.html title="Belajar sesuatu yang berguna. Praktikkan." text="Insights adalah ruang berbagi pengetahuan kami. Prihatin dengan konteks Anda sendiri? Diskusikan langsung dengan tim." primary_label="Diskusikan Kebutuhan Anda" %}

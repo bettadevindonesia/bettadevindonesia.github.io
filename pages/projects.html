@@ -1,0 +1,39 @@
+---
+layout: default
+title: Projects
+description: "Studi kasus engineering Betta Dev Indonesia: konteks, masalah, pendekatan, solusi, dan pelajaran — termasuk studi kasus demonstrasi yang dilabeli dengan jelas."
+seo_title: "Projects — Studi Kasus Engineering"
+permalink: /projects/
+---
+
+<section class="bg-mist">
+  <div class="container-site py-12 lg:py-16">
+    {% include components/breadcrumb.html current="Projects" %}
+    <h1 class="mt-6 max-w-3xl font-display text-[38px] font-extrabold leading-[1.1] tracking-tight text-midnight sm:text-[48px]">Cara kami menyelesaikan masalah, <span class="text-brand-deep">terdokumentasi.</span></h1>
+    <p class="mt-5 max-w-2xl text-[18px] leading-relaxed text-muted">
+      Setiap entri mengikuti struktur yang sama — konteks, masalah, pendekatan, solusi, teknologi,
+      hasil terverifikasi (bila tersedia), dan pelajaran. Kami tidak mempublikasikan klaim yang
+      tidak dapat diverifikasi.
+    </p>
+  </div>
+</section>
+
+<div class="container-site py-12 lg:py-16">
+  <div class="mb-10 flex gap-3 rounded-md2 border border-[#EAD9A8] bg-[#FFF6E0] p-5 text-[15px] leading-relaxed text-ink" role="note">
+    <svg class="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden="true"><use href="#icon-bulb"/></svg>
+    <p><strong>Transparansi:</strong> entri berlabel <strong>“Demonstrasi”</strong> adalah studi kasus ilustratif yang menunjukkan cara kami bekerja — bukan proyek klien komersial, dan tidak ada relasi klien yang diklaim darinya. Proyek terverifikasi akan ditambahkan hanya dengan izin dan bukti yang jelas.</p>
+  </div>
+
+  {%- assign projects = site.projects | sort: "date" | reverse -%}
+  {%- if projects.size > 0 -%}
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    {%- for project in projects -%}
+      {% include components/project-card.html project=project %}
+    {%- endfor -%}
+  </div>
+  {%- else -%}
+  <p class="rounded-md2 border border-line bg-mist p-8 text-center text-muted">Belum ada studi kasus yang diterbitkan.</p>
+  {%- endif -%}
+</div>
+
+{% include components/cta-section.html title="Have a similar challenge?" text="Let's explore the right engineering approach — setiap konteks berbeda, dan diskusi dimulai dari masalah Anda." primary_label="Diskusikan Tantangan Anda" primary_url="/contact/?intent=software" secondary_label="Lihat Layanan Engineering" secondary_url="/engineering/" %}

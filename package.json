@@ -1,0 +1,20 @@
+{
+  "name": "bettadevindonesia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Betta Dev Indonesia — software engineering partner, IT education partner, and technology knowledge ecosystem.",
+  "scripts": {
+    "build:css": "postcss _assets/css/main.css -o assets/css/main.css",
+    "build:css:prod": "NODE_ENV=production postcss _assets/css/main.css -o assets/css/main.css",
+    "watch:css": "postcss _assets/css/main.css -o assets/css/main.css --watch",
+    "build": "npm run build:css:prod && bundle exec jekyll build",
+    "serve": "npm run build:css && bundle exec jekyll serve --livereload"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "cssnano": "^7.0.6",
+    "postcss": "^8.4.49",
+    "postcss-cli": "^11.0.0",
+    "tailwindcss": "^3.4.17"
+  }
+}
