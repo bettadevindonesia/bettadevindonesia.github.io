@@ -33,9 +33,29 @@
     });
   }
 
+  /* ---------- Card cursor spotlight (fine pointers only) ---------- */
+  if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".card").forEach(function (card) {
+      card.addEventListener("pointermove", function (event) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (event.clientX - rect.left) + "px");
+        card.style.setProperty("--my", (event.clientY - rect.top) + "px");
+      });
+    });
+  }
+
   /* ---------- Scroll reveal (respects reduced motion) ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if (revealEls.length && !prefersReducedMotion && "IntersectionObserver" in window) {
+    // Stagger siblings: each reveal runs 70ms after the previous one
+    // in the same parent (capped), instead of everything at once.
+    var siblingCounts = new Map();
+    revealEls.forEach(function (el) {
+      var parent = el.parentElement;
+      var index = siblingCounts.get(parent) || 0;
+      siblingCounts.set(parent, index + 1);
+      el.style.transitionDelay = Math.min(index * 70, 350) + "ms";
+    });
     var revealObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
