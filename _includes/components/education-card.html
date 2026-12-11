@@ -23,8 +23,8 @@
     {%- endfor -%}
   </ul>
   {%- endif -%}
-  <p class="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold text-brand-deep">
+  <a href="{{ include.program.url | relative_url }}" class="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold text-brand-deep hover:underline">
     Lihat program
     <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
-  </p>
+  </a>
 </article>

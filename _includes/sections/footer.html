@@ -55,8 +55,7 @@
         <ul class="mt-4 space-y-1.5 text-[15px] text-white/80">
           {%- for admin in whatsapp_admins -%}
           <li>
-            {{ admin.name }} ({{ admin.number }})
-            <a href="https://wa.me/{{ admin.number | remove: '-' }}" target="_blank" rel="noopener" class="font-semibold text-brand hover:text-white">Buka WhatsApp</a>
+            <a href="https://wa.me/{{ admin.number | remove: '-' }}" target="_blank" rel="noopener" class="font-semibold text-brand hover:text-white">{{ admin.name }} ({{ admin.number }})</a>
           </li>
           {%- endfor -%}
         </ul>
