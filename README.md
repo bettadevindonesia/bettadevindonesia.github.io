@@ -89,7 +89,7 @@ Deployment GitHub Pages: [docs/deployment.md](docs/deployment.md).
 ## Sebelum launch - checklist wajib
 
 1. **Set `url`** di `_config.yml` ke origin produksi (mis. `https://bettadevindonesia.id`). Tanpa ini, URL kanonik tetap relatif.
-2. **Aktifkan kontak** di `_data/site.yml`: isi `contact_email` **atau** `form_action` (endpoint form eksternal seperti Formspree). Selama keduanya kosong, formulir secara sadar **tidak mengirim** dan memberi tahu pengunjung bahwa kanal resmi belum siap - pesan tidak pernah hilang diam-diam, tetapi jelas ini bukan konfigurasi launch.
+2. **Aktifkan kontak** di `_data/site.yml`: isi `contact_email` **atau** `form_action` (endpoint form ekternall seperti Formspree) **atau** `whatsapp_admins` (nomor WhatsApp; form mengirim ke WhatsApp dengan teks pra-ketik sesuai kategori inquiry). Selama ketiganya kosong, formulir secara sadar **tidak mengirim** dan memberi tahu pengunjung bahwa kanal resmi belum siap - pesan tidak pernah hilang diam-diam, tetapi jelas ini bukan konfigurasi launch.
 3. (Opsional) Isi `socials` di `_data/site.yml` hanya dengan URL profil asli.
 4. Pastikan tidak ada nama individu yang muncul sebagai identitas publik - identitas situs selalu **Betta Dev Indonesia**.
 5. Jalankan validasi: `npm run build` lalu `python3 scripts/check_links.py _site`.

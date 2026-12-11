@@ -38,8 +38,9 @@ Di `_data/site.yml`, pilih **satu** jalur utama:
 
 - **Opsi A - layanan form eksternal (disarankan):** buat form di layanan seperti Formspree, lalu isi `form_action` dengan URL endpoint-nya. Formulir akan POST native; mode `mailto` tidak dipakai.
 - **Opsi B - email langsung:** isi `contact_email` dengan alamat resmi. Formulir akan menyusun `mailto:` dari browser pengunjung.
+- **Opsi C - WhatsApp:** isi `whatsapp_admins` dengan nama admin dan nomor WhatsApp. Formulir akan membuka WhatsApp (`wa.me`) dengan teks pra-ketik berisi nama, email, organisasi, kategori inquiry, dan pesan.
 
-Selama keduanya kosong, formulir menampilkan pemberitahuan bahwa kanal resmi belum aktif - perilaku yang disengaja agar tidak ada pesan yang hilang tanpa jejak, sekaligus menjadi pengingat visual bahwa langkah ini belum dilakukan.
+Pilih satu jalur utama. Selama semua tiga kosong, formulir menampilkan pemberitahuan bahwa kanal resmi belum aktif - perilaku yang disengaja agar tidak ada pesan yang hilang tanpa jejak, sekaligus menjadi pengingat visual bahwa langkah ini belum dilakukan.
 
 Sertakan juga, bila sudah resmi: `url:` di `_config.yml` dan entri `socials` di `_data/site.yml` (hanya URL profil asli).
 

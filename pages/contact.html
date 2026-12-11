@@ -8,10 +8,13 @@ permalink: /contact/
 {%- assign site_data = site.data.site -%}
 {%- assign form_action = site_data.form_action -%}
 {%- assign contact_email = site_data.contact_email -%}
+{%- assign whatsapp_admins = site_data.whatsapp_admins -%}
 {%- if form_action and form_action != "" -%}
   {%- assign form_mode = "external" -%}
 {%- elsif contact_email and contact_email != "" -%}
   {%- assign form_mode = "mailto" -%}
+{%- elsif whatsapp_admins and whatsapp_admins.size > 0 -%}
+  {%- assign form_mode = "whatsapp" -%}
 {%- else -%}
   {%- assign form_mode = "unconfigured" -%}
 {%- endif -%}
@@ -55,10 +58,17 @@ permalink: /contact/
           <li><strong>Workshop &amp; Training</strong> - pelatihan tim dan sesi teknis.</li>
           <li><strong>General Inquiry</strong> - hal lain yang relevan.</li>
         </ul>
-        {%- if contact_email and contact_email != "" -%}
+        {%- if whatsapp_admins and whatsapp_admins.size > 0 -%}
         <p class="mt-5 border-t border-line pt-5 text-[15px]">
-          Atau hubungi langsung:
-          <a href="mailto:{{ contact_email }}" class="font-semibold text-brand-deep hover:underline">{{ contact_email }}</a>
+          Atau hubungi langsung via WhatsApp:
+          <ul class="mt-2 space-y-1">
+            {%- for admin in whatsapp_admins -%}
+            <li>
+              <strong class="text-ink">{{ admin.name }}</strong> {{ admin.number }}
+              <a href="https://wa.me/{{ admin.number | remove: '-' }}" target="_blank" rel="noopener" class="font-semibold text-brand-deep hover:underline">Buka WhatsApp</a>
+            </li>
+            {%- endfor -%}
+          </ul>
         </p>
         {%- endif -%}
       </div>
@@ -68,6 +78,7 @@ permalink: /contact/
       <form data-contact-form
             data-mode="{{ form_mode }}"
             {% if contact_email %}data-contact-email="{{ contact_email }}"{% endif %}
+            {% if whatsapp_admins and whatsapp_admins.size > 0 %}data-whatsapp-number="{{ whatsapp_admins.first.number | remove: '-' }}"{% endif %}
             {% if form_mode == "external" %}action="{{ form_action }}" method="post"{% endif %}
             class="rounded-lg2 border border-line bg-white p-6 shadow-soft sm:p-8">
         <div class="grid gap-5 sm:grid-cols-2">

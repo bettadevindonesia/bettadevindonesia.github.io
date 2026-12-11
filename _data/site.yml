@@ -1,8 +1,8 @@
 # Central site identity and contact configuration.
 # REQUIRED BEFORE LAUNCH:
 #   1. Set `url` in _config.yml to the production origin.
-#   2. Set `contact_email` below OR `form_action` below (pick one primary path).
-# Leaving both empty keeps the contact form in a safe, non-sending state:
+#   2. Set `contact_email`, `form_action`, OR `whatsapp_admins` (pick the primary path).
+# Leaving all three (contact_email, form_action, whatsapp_admins) empty keeps the contact form in a safe, non-sending state:
 # the UI tells visitors no official address is published yet instead of
 # silently dropping their message. Never invent an address here.
 
@@ -19,8 +19,16 @@ apple_touch_icon: /assets/brand/apple-touch-icon.png
 og_image: /assets/images/og-image.png
 
 # --- Contact (fill before launch, see docs/deployment.md) ---
-contact_email: ""          # e.g. "halo@bettadevindonesia.id" - only when officially ready
+contact_email: ""            # empty on purpose: contact goes through WhatsApp (see whatsapp_admins)
 form_action: ""            # e.g. Formspree endpoint URL - takes precedence over mailto
+
+# WhatsApp admins (official contact numbers provided by the brand owner).
+# Format is a display label + digit-only number for wa.me links.
+whatsapp_admins:
+  - name: Admin 1
+    number: "0823-7314-2040"
+  - name: Admin 2
+    number: "0838-2199-6604"
 
 # Social profiles: render only when a real URL is provided. Add entries like:
 # - name: GitHub

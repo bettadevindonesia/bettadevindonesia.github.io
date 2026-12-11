@@ -185,6 +185,28 @@
           "&body=" + encodeURIComponent(body);
         return;
       }
+      // WhatsApp mode: open WhatsApp with the inquiry prefilled.
+      if (mode === "whatsapp") {
+        var data = new FormData(form);
+        var digits = form.getAttribute("data-whatsapp-number") || "";
+        if (!digits) {
+          // No admin configured: never silently drop the message.
+          if (alertBox) {
+            alertBox.hidden = false;
+            alertBox.setAttribute("tabindex", "-1");
+            alertBox.focus();
+          }
+          return;
+        }
+        var text = "Nama: " + (data.get("name") || "-") + "\n" +
+          "Email: " + (data.get("email") || "-") + "\n" +
+          "Organisasi: " + (data.get("organization") || "-") + "\n" +
+          "Kategori: " + (data.get("inquiry_category") || "") + "\n\n" +
+          (data.get("message") || "");
+        window.location.href = "https://wa.me/" + digits +
+          "?text=" + encodeURIComponent(text);
+        return;
+      }
       // Unconfigured: never silently drop the message.
       if (alertBox) {
         alertBox.hidden = false;

@@ -50,13 +50,16 @@
           Punya sistem yang perlu dibangun, diperbaiki, atau dipelajari bersama? Ceritakan konteksnya -
           kami akan membalas dengan pertanyaan lanjutan yang relevan.
         </p>
-        {%- if site_data.contact_email and site_data.contact_email != "" -%}
-        <p class="mt-4">
-          <a href="mailto:{{ site_data.contact_email }}" class="inline-flex items-center gap-2 font-semibold text-brand hover:text-white">
-            <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-mail"/></svg>
-            {{ site_data.contact_email }}
-          </a>
-        </p>
+        {%- assign whatsapp_admins = site_data.whatsapp_admins -%}
+        {%- if whatsapp_admins and whatsapp_admins.size > 0 -%}
+        <ul class="mt-4 space-y-1.5 text-[15px] text-white/80">
+          {%- for admin in whatsapp_admins -%}
+          <li>
+            {{ admin.name }} ({{ admin.number }})
+            <a href="https://wa.me/{{ admin.number | remove: '-' }}" target="_blank" rel="noopener" class="font-semibold text-brand hover:text-white">Buka WhatsApp</a>
+          </li>
+          {%- endfor -%}
+        </ul>
         {%- endif -%}
         <p class="mt-5">
           <a href="{{ '/contact/' | relative_url }}" class="btn-primary">
