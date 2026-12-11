@@ -8,7 +8,7 @@ description: "Betta Dev Indonesia adalah mitra software engineering dan pendidik
 # IMPORTANT - set `url` to the production origin before launch (no trailing slash),
 # e.g. url: "https://bettadevindonesia.id" or the GitHub Pages origin.
 # Leave empty only for local development; canonical/OG URLs then stay relative.
-url: ""
+url: "https://bettadevindonesia.github.io"
 baseurl: "" # GitHub Actions overrides this for project-site deployments (see .github/workflows/pages.yml)
 
 lang: id
