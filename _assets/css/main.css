@@ -35,6 +35,13 @@
     @apply bg-white text-ink font-sans antialiased;
     text-rendering: optimizeLegibility;
   }
+/* Author utilities (e.g. .flex) override the UA [hidden] rule, so
+   explicitly force display:none for hidden elements (used by the
+   Insights category filter). */
+[hidden] {
+  display: none !important;
+}
+
   /* Editorial typography polish: balanced headings, no orphan words. */
   h1, h2, h3 {
     text-wrap: balance;
