@@ -23,14 +23,14 @@ Tidak ada secret yang dibutuhkan workflow ini. Endpoint form eksternal (bila dip
 
 ## Baseurl: user site vs project site vs domain kustom
 
-Workflow menentukan `baseurl` otomatis dengan prioritas:
+Workflow menentukan `baseurl` dengan prioritas:
 
-1. Variabel repository **`JEKYLL_BASEURL`** bila disetel (Settings → Secrets and variables → Actions → Variables). Nilai kosong eksplisit tidak dapat dibedakan dari tidak disetel di shell, jadi bila perlu memaksa kosong di project site, setel `url:` pada `_config.yml` (langkah 2 di bawah).
-2. Kosong (`""`) bila nama repo berakhiran `.github.io` - site milik pengguna/organisasi disajikan dari root domain.
-3. Kosong (`""`) bila `url:` di `_config.yml` terisi (domain kustom disajikan dari root).
-4. `/<nama-repo>` selain itu - project site disajikan dari subpath repo.
+1. Variabel repository **`JEKYLL_BASEURL`** bila disetel (Settings -> Secrets and variables -> Actions -> Variables). Nilai ini menentukan `baseurl` eksplisit.
+2. Selain itu, default adalah `""` (root) untuk user sites (mis. `bettadevindonesia.github.io`).
 
-Semua template memakai `relative_url`/`absolute_url`, jadi beralih mode cukup dari konfigurasi - tidak ada path yang perlu diubah di template.
+Untuk project site (repo tanpa `.github.io`), set variabel repo `JEKYLL_BASEURL` ke `/<nama-repo>`. Untuk domain kustom, isi `url:` di `_config.yml` (baseurl tetap `""`).
+
+Semua template memakai `relative_url`/`absolute_url`, jadi beralih mode cukup dari konfigurasi.
 
 ## Checklist aktivasi kontak (sekali, sebelum mengumumkan situs)
 
