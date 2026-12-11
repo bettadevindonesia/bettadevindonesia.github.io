@@ -1,30 +1,34 @@
-{%- comment -%} Param: program (collection doc). Status drives the honesty badge. {%- endcomment -%}
-<article class="card group relative flex h-full flex-col p-6 sm:p-7">
-  <div class="flex flex-wrap items-center gap-2">
-    <span class="badge-brand">{{ include.program.category }}</span>
-    {%- if include.program.level -%}<span class="badge-outline">{{ include.program.level }}</span>{%- endif -%}
-    {%- if include.program.status == "category" -%}
-      <span class="badge-demo">Kategori program</span>
-    {%- elsif include.program.status == "partnership" -%}
-      <span class="badge ml-0 bg-ice text-success border border-line">Terbuka untuk kemitraan</span>
-    {%- endif -%}
+{%- comment -%} Param: program (collection doc). Status drives the honesty badge. Visual structure mirrors the project card. {%- endcomment -%}
+<article class="card group relative flex h-full flex-col overflow-hidden">
+  <div class="relative flex h-44 items-center justify-center overflow-hidden bg-midnight">
+    <img src="{{ site.data.site.logo | relative_url }}" alt="" aria-hidden="true" class="h-20 w-20 opacity-90" loading="lazy">
+    <div class="geo-ring absolute -right-10 -top-10 h-36 w-36 opacity-30" aria-hidden="true"></div>
+    <div class="absolute left-4 top-4 flex flex-wrap gap-2">
+      <span class="badge-dark">{{ include.program.category }}</span>
+      {%- if include.program.level -%}<span class="badge-dark">{{ include.program.level }}</span>{%- endif -%}
+      {%- if include.program.status == "category" -%}<span class="badge-demo">Kategori program</span>{%- endif -%}
+      {%- if include.program.status == "partnership" -%}<span class="badge-demo">Terbuka untuk kemitraan</span>{%- endif -%}
+    </div>
   </div>
-  <h3 class="mt-4 font-display text-[20px] font-bold leading-snug text-midnight">
-    <a href="{{ include.program.url | relative_url }}" class="transition-colors duration-150 group-hover:text-brand-deep">{{ include.program.title }}</a>
-  </h3>
-  <p class="mt-2.5 flex-1 text-[15px] leading-relaxed text-muted">{{ include.program.description }}</p>
-  {%- if include.program.learning_outcomes -%}
-  <ul class="mt-4 space-y-1.5">
-    {%- for outcome in include.program.learning_outcomes limit: 3 -%}
-    <li class="flex items-start gap-2 text-sm text-ink/80">
-      <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-deep" aria-hidden="true"><use href="#icon-check"/></svg>
-      <span>{{ outcome }}</span>
-    </li>
-    {%- endfor -%}
-  </ul>
-  {%- endif -%}
-  <a href="{{ include.program.url | relative_url }}" class="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold text-brand-deep hover:underline">
-    Lihat program
-    <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
-  </a>
+  <div class="flex flex-1 flex-col p-6">
+    <h3 class="font-display text-[20px] font-bold leading-snug text-midnight">
+      <a href="{{ include.program.url | relative_url }}" class="transition-colors duration-150 hover:text-brand-deep">{{ include.program.title }}</a>
+    </h3>
+    <p class="mt-2.5 flex-1 text-[15px] leading-relaxed text-muted">{{ include.program.description }}</p>
+    {%- if include.program.learning_outcomes -%}
+    <ul class="mt-4 space-y-1.5">
+      {%- for outcome in include.program.learning_outcomes limit: 3 -%}
+      <li class="flex items-start gap-2 text-sm text-ink/80">
+        <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-deep" aria-hidden="true"><use href="#icon-check"/></svg>
+        <span>{{ outcome }}</span>
+      </li>
+      {%- endfor -%}
+    </ul>
+    {%- endif -%}
+    <a href="{{ include.program.url | relative_url }}" class="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold text-brand-deep hover:underline">
+      Lihat program
+      <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+    </a>
+  </div>
+  <a href="{{ include.program.url | relative_url }}" class="card-hover-link" aria-label="Program: {{ include.program.title | escape }}"></a>
 </article>
