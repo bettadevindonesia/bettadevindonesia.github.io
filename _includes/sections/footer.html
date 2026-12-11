@@ -52,15 +52,11 @@
         </p>
         {%- assign whatsapp_admins = site_data.whatsapp_admins -%}
         {%- if whatsapp_admins and whatsapp_admins.size > 0 -%}
-        <ul class="mt-4 space-y-2 text-[15px] text-white/80">
+        <ul class="mt-4 space-y-1.5 text-[15px] text-white/80">
           {%- for admin in whatsapp_admins -%}
           <li>
             {{ admin.name }} ({{ admin.number }})
-            <a href="https://wa.me/{{ admin.number | remove: '-' }}" target="_blank" rel="noopener"
-               class="mt-1 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 font-display text-sm font-bold text-midnight transition-colors duration-150 hover:bg-midnight hover:text-white">
-              Buka WhatsApp
-              <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-arrow-up-right"/></svg>
-            </a>
+            <a href="https://wa.me/{{ admin.number | remove: '-' }}" target="_blank" rel="noopener" class="font-semibold text-brand hover:text-white">Buka WhatsApp</a>
           </li>
           {%- endfor -%}
         </ul>
