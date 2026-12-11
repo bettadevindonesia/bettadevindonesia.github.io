@@ -266,6 +266,30 @@
   @apply px-4 py-3 border border-line align-top;
 }
 
+/* Syntax-highlighted code blocks (Rouge output) - consistent with
+   the design system: midnight panel, 16px radius, padding, scroll. */
+div.language-sql > .highlight,
+div.language-markdown > .highlight,
+div.language-bash > .highlight,
+div.language-text > .highlight,
+div.code-block {
+  margin-top: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+/* The <pre> inside Rouge output keeps the base pre styling
+   (midnight background, mono font, padding, scroll). */
+div.language-sql > .highlight pre,
+div.language-markdown > .highlight pre,
+div.language-bash > .highlight pre,
+div.language-text > .highlight pre,
+div.code-block pre {
+  margin-top: 0 !important;
+}
+
 /* ---------- Code highlight (Rouge output) ---------- */
 .highlight { @apply rounded-md2 overflow-hidden mt-6; }
 .highlight pre { margin-top: 0 !important; }
